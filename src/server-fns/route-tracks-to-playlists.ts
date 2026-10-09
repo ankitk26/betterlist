@@ -78,7 +78,9 @@ export const routeTracksToPlaylists = createServerFn({ method: "POST" })
 			}),
 			system:
 				"You are a music playlist curator. You categorize tracks into a user's playlists. Respond ONLY with the requested JSON object.",
-			prompt: `Assign each track (by track index) to the single playlist (by playlist index) whose description best matches it, or null if none of the playlists fit the track at all. Judge by genre, mood, energy and style — and do not force a track into a playlist.
+			prompt: `Assign each track (by track index) to the single playlist (by playlist index) whose description best matches it, or null if none of the playlists fit the track at all.
+
+The playlists are user-curated, mutually exclusive categories: a playlist may be dedicated to an artist, a language, a region, a genre or a vibe. The description is the intent — trust it over the playlist's name, and never place a track into a playlist whose description it contradicts. When in doubt, use null instead of guessing. Judge by genre, language, mood, energy and style; do not force a track into a playlist.
 
 Playlists (the values you may use are playlist indices):
 ${playlistLines}
