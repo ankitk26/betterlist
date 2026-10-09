@@ -5,7 +5,7 @@ import { SPOTIFY_API_BASE_URL } from "~/static/constants";
 import { getAuthSession } from "./get-auth-session";
 
 export const addTracksToPlaylist = createServerFn({ method: "POST" })
-	.inputValidator(
+	.validator(
 		z.object({
 			trackIds: z.array(z.string()),
 			playlistIds: z.array(z.string()),

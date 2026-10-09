@@ -6,7 +6,7 @@ import type { Playlist } from "~/types";
 import { getAuthSession } from "./get-auth-session";
 
 export const createPlaylist = createServerFn({ method: "POST" })
-	.inputValidator(z.string())
+	.validator(z.string())
 	.handler(async ({ data: playlistName }) => {
 		const session = await getAuthSession();
 		if (!session) {

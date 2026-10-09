@@ -15,7 +15,7 @@ const paramSchema = z.object({
 export type UserTopArtistsParams = z.input<typeof paramSchema>;
 
 export const getUserTopArtists = createServerFn({ method: "GET" })
-	.inputValidator(paramSchema)
+	.validator(paramSchema)
 	.handler(async ({ data }) => {
 		const session = await getAuthSession();
 		if (!session) {

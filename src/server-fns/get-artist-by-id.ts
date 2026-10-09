@@ -6,7 +6,7 @@ import type { Artist } from "~/types";
 import { getAuthSession } from "./get-auth-session";
 
 export const getArtistById = createServerFn({ method: "GET" })
-	.inputValidator(z.string())
+	.validator(z.string())
 	.handler(async ({ data: artistId }) => {
 		const session = await getAuthSession();
 		if (!session) {

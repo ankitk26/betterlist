@@ -14,7 +14,7 @@ const getNewExpiryDate = (expiresIn: number) => {
 };
 
 const refreshTokenFromSpotify = createServerFn({ method: "POST" })
-	.inputValidator(
+	.validator(
 		z.object({
 			refreshToken: z.string(),
 			userId: z.string(),
@@ -68,7 +68,7 @@ const refreshTokenFromSpotify = createServerFn({ method: "POST" })
 	});
 
 export const getUserAccount = createServerFn({ method: "GET" })
-	.inputValidator((session: Session) => session)
+	.validator((session: Session) => session)
 	.handler(async ({ data: session }) => {
 		const db = drizzle(env.DB);
 

@@ -14,7 +14,7 @@ type PlaylistTracksResponse = {
 const PAGE_SIZE = 50;
 
 export const getPlaylistTracks = createServerFn({ method: "GET" })
-	.inputValidator(
+	.validator(
 		z.object({
 			playlistId: z.string(),
 			offset: z.number().default(0),

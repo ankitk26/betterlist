@@ -16,7 +16,7 @@ export type LikedSongs = {
 const PAGE_SIZE = 50;
 
 export const getLikedSongs = createServerFn({ method: "GET" })
-	.inputValidator(
+	.validator(
 		z.object({
 			offset: z.number().default(0),
 		}),

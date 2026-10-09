@@ -5,7 +5,7 @@ import { SPOTIFY_API_BASE_URL } from "~/static/constants";
 import { getAuthSession } from "./get-auth-session";
 
 export const renamePlaylist = createServerFn({ method: "POST" })
-	.inputValidator(
+	.validator(
 		z.object({
 			id: z.string(),
 			name: z.string(),
