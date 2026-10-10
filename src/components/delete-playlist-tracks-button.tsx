@@ -101,7 +101,7 @@ export default function DeletePlaylistTracksButton({
 		<AlertDialog open={isOpen} onOpenChange={setIsOpen}>
 			<AlertDialogTrigger
 				render={
-					<Button disabled={!isTracksSelected} variant="destructive">
+					<Button disabled={!isTracksSelected} size="xs" variant="destructive">
 						Remove from playlist
 					</Button>
 				}

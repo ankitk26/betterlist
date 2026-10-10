@@ -179,7 +179,7 @@ export default function EditPlaylistDetailsDialog({
 		<Dialog onOpenChange={handleOpenChange} open={isOpen}>
 			<DialogTrigger
 				render={
-					<Button variant="secondary">
+					<Button size="xs" variant="secondary">
 						{canEditDetails ? "Update playlist details" : "Edit tags"}
 					</Button>
 				}

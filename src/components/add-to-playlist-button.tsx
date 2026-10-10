@@ -163,7 +163,7 @@ export default function AddToPlaylistButton() {
 		<Dialog>
 			<DialogTrigger
 				render={
-					<Button disabled={selectedTrackIds.size === 0} variant="secondary">
+					<Button disabled={selectedTrackIds.size === 0} size="xs" variant="secondary">
 						Add to playlist
 					</Button>
 				}
