@@ -73,6 +73,7 @@ function RouteComponent() {
 						playlistDescription={playlist?.description ?? ""}
 						playlistTags={tagsByPlaylist?.[playlistId] ?? []}
 						tracks={tracks}
+						totalTracks={totalTracks}
 						playlistOwnerId={playlist?.owner.id}
 					/>
 					<TracksTable
