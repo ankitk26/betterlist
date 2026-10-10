@@ -178,7 +178,7 @@ export default function RemoveDuplicatesButton({ playlistId, tracks }: Props) {
 					</Button>
 				}
 			/>
-			<DialogContent className="flex max-h-[90vh] max-w-none! flex-col sm:w-150!">
+			<DialogContent className="flex max-h-[90vh] max-w-none! flex-col sm:w-175!">
 				<DialogHeader>
 					<DialogTitle>Remove duplicates</DialogTitle>
 					<DialogDescription>
