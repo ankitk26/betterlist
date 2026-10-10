@@ -19,6 +19,8 @@ const routeTracksSchema = z.object({
 			// Optional user-written intent ("sad late-night bedroom pop", etc).
 			// Empty when the playlist has no description on Spotify.
 			description: z.string(),
+			// User-assigned app tags ("late-night", "tamil", etc).
+			tags: z.array(z.string()),
 		}),
 	),
 });
@@ -54,10 +56,14 @@ export const routeTracksToPlaylists = createServerFn({ method: "POST" })
 		// placeholder so the model knows the playlist is loosely defined.
 		const playlistLines = data.playlists
 			.map((playlist, index) => {
-				const description =
-					normalizeDescription(playlist.description) ||
-					"No description provided — infer the playlist's purpose from its name";
-				return `${index}: "${playlist.name}" — ${description}`;
+				// Tags are the user's own labels, so they take priority over the
+				// Spotify description when the playlist has any.
+				const details =
+					playlist.tags.length > 0
+						? `tags: ${playlist.tags.join(", ")}`
+						: normalizeDescription(playlist.description) ||
+							"No description provided — infer the playlist's purpose from its name";
+				return `${index}: "${playlist.name}" — ${details}`;
 			})
 			.join("\n");
 
@@ -80,7 +86,7 @@ export const routeTracksToPlaylists = createServerFn({ method: "POST" })
 				"You are a music playlist curator. You categorize tracks into a user's playlists. Respond ONLY with the requested JSON object.",
 			prompt: `Assign each track (by track index) to the single playlist (by playlist index) whose description best matches it, or null if none of the playlists fit the track at all.
 
-The playlists are user-curated, mutually exclusive categories: a playlist may be dedicated to an artist, a language, a region, a genre or a vibe. The description is the intent — trust it over the playlist's name, and never place a track into a playlist whose description it contradicts. When in doubt, use null instead of guessing. Judge by genre, language, mood, energy and style; do not force a track into a playlist.
+The playlists are user-curated, mutually exclusive categories: a playlist may be dedicated to an artist, a language, a region, a genre or a vibe. The description is the intent — trust it over the playlist's name, and never place a track into a playlist whose description it contradicts. Some playlists are described by user-attached tags (after "tags:") instead of a description. Tags are short labels the user chose to mark what the playlist is for; treat them as strong hints. When in doubt, use null instead of guessing. Judge by genre, language, mood, energy and style; do not force a track into a playlist.
 
 Playlists (the values you may use are playlist indices):
 ${playlistLines}

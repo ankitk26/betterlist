@@ -7,7 +7,8 @@ import {
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import { userPlaylistsQuery } from "~/queries";
+import { canRoutePlaylist } from "~/lib/playlist-tags";
+import { playlistTagsQuery, userPlaylistsQuery } from "~/queries";
 import { addTracksToPlaylist } from "~/server-fns/add-tracks-to-playlist";
 import { getLikedSongs } from "~/server-fns/get-liked-songs";
 import {
@@ -78,6 +79,8 @@ export default function DistributeLikedSongsButton() {
 	const [detail, setDetail] = useState<ResultDetail | null>(null);
 
 	const { data: allPlaylists, isPending } = useQuery(userPlaylistsQuery);
+	const { data: tagsByPlaylist, isPending: isTagsPending } =
+		useQuery(playlistTagsQuery);
 
 	const selectedPlaylistInfos = (allPlaylists ?? [])
 		.filter((playlist) => selectedPlaylists.has(playlist.id))
@@ -85,6 +88,7 @@ export default function DistributeLikedSongsButton() {
 			id: playlist.id,
 			name: playlist.name ?? "",
 			description: playlist.description ?? "",
+			tags: tagsByPlaylist?.[playlist.id] ?? [],
 		}));
 
 	const togglePlaylistSelection = (playlistId: string) => {
@@ -315,7 +319,7 @@ export default function DistributeLikedSongsButton() {
 		}
 	};
 
-	const canStart = selectedPlaylists.size > 0;
+	const canStart = selectedPlaylists.size > 0 && !isTagsPending;
 
 	const progressPercent =
 		progress.total > 0
@@ -340,13 +344,14 @@ export default function DistributeLikedSongsButton() {
 				}
 			/>
 
-			<DialogContent className="max-w-2xl min-w-xl">
+			<DialogContent className="max-w-3xl min-w-2xl min-h-96">
 				{phase === "select" && (
 					<>
 						<DialogTitle>Distribute liked songs into playlists</DialogTitle>
 						<DialogDescription>
 							Every liked song will be moved into the best matching playlists
 							you pick below. Tracks that don't fit anywhere are skipped.
+							Playlists need tags or a description to be used.
 						</DialogDescription>
 
 						<div className="space-y-3">
@@ -362,7 +367,12 @@ export default function DistributeLikedSongsButton() {
 									<div className="space-y-2 pr-3">
 										{allPlaylists?.map((playlist) => (
 											<AddToPlaylistItem
-												isDisabled={false}
+												isDisabled={
+													!canRoutePlaylist(
+														playlist.description,
+														tagsByPlaylist?.[playlist.id] ?? [],
+													)
+												}
 												isSelected={selectedPlaylists.has(playlist.id)}
 												key={playlist.id}
 												onToggle={togglePlaylistSelection}
