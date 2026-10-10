@@ -2,13 +2,15 @@ import { DotIcon, MusicNoteIcon } from "@phosphor-icons/react";
 import { Image } from "@unpic/react";
 import type { getPlaylistById } from "~/server-fns/get-playlist-by-id";
 import PlaylistDescription from "./playlist-description";
+import { Badge } from "./ui/badge";
 
 type Props = {
 	playlist: NonNullable<Awaited<ReturnType<typeof getPlaylistById>>>;
 	trackCount?: number;
+	tags: string[];
 };
 
-export default function PlaylistHeader({ playlist, trackCount }: Props) {
+export default function PlaylistHeader({ playlist, trackCount, tags }: Props) {
 	return (
 		<div className="flex items-end gap-6">
 			{(playlist.images?.length ?? 0) > 0 ? (
@@ -33,6 +35,16 @@ export default function PlaylistHeader({ playlist, trackCount }: Props) {
 
 				{playlist.description && playlist.description !== "null" && (
 					<PlaylistDescription description={playlist.description} />
+				)}
+
+				{tags.length > 0 && (
+					<div className="flex flex-wrap items-center gap-2">
+						{tags.map((tag) => (
+							<Badge key={tag} variant="secondary">
+								{tag}
+							</Badge>
+						))}
+					</div>
 				)}
 
 				<div className="flex items-center text-sm">

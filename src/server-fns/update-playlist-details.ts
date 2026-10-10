@@ -4,14 +4,15 @@ import { z } from "zod";
 import { SPOTIFY_API_BASE_URL } from "~/static/constants";
 import { getAuthSession } from "./get-auth-session";
 
-export const renamePlaylist = createServerFn({ method: "POST" })
+export const updatePlaylistDetails = createServerFn({ method: "POST" })
 	.validator(
 		z.object({
 			id: z.string(),
 			name: z.string(),
+			description: z.string(),
 		}),
 	)
-	.handler(async ({ data: { id, name } }) => {
+	.handler(async ({ data: { id, name, description } }) => {
 		const session = await getAuthSession();
 		if (!session) {
 			throw new Error("Invalid request");
@@ -26,6 +27,7 @@ export const renamePlaylist = createServerFn({ method: "POST" })
 			},
 			body: {
 				name,
+				description,
 			},
 		});
 
@@ -34,5 +36,5 @@ export const renamePlaylist = createServerFn({ method: "POST" })
 			throw new Error("Something went wrong");
 		}
 
-		return name;
+		return { name, description };
 	});
