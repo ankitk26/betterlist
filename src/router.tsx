@@ -17,7 +17,9 @@ export function getRouter() {
 	const router = createRouter({
 		routeTree,
 		scrollRestoration: true,
-		scrollToTopSelectors: ['[data-slot="scroll-area-viewport"]'],
+		scrollToTopSelectors: [
+			'[data-main-content] [data-slot="scroll-area-viewport"]',
+		],
 		scrollRestorationBehavior: "instant",
 		context: { queryClient, session: null },
 		defaultPreload: "intent",
