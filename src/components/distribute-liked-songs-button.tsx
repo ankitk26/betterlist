@@ -11,6 +11,7 @@ import { canRoutePlaylist } from "~/lib/playlist-tags";
 import { playlistTagsQuery, userPlaylistsQuery } from "~/queries";
 import { addTracksToPlaylist } from "~/server-fns/add-tracks-to-playlist";
 import { getLikedSongs } from "~/server-fns/get-liked-songs";
+import { getPlaylistTrackIds } from "~/server-fns/get-playlist-track-ids";
 import {
 	routeTracksToPlaylists,
 	ROUTE_BATCH_SIZE,
@@ -228,27 +229,43 @@ export default function DistributeLikedSongsButton() {
 
 		const addedPerPlaylist: PlaylistResult[] = [];
 
+		const existingTrackIdsByPlaylist = await getPlaylistTrackIds({
+			data: { playlistIds: [...byPlaylist.keys()] },
+		});
+
+		let skippedAsDuplicates = 0;
+
 		for (const [playlistId, playlistTracks] of byPlaylist) {
 			const playlistName =
 				playlistNameById.get(playlistId) ?? "Unknown playlist";
 
+			const existingTrackIds = new Set(
+				existingTrackIdsByPlaylist[playlistId] ?? [],
+			);
+			const newTracks = playlistTracks.filter(
+				(track) => !existingTrackIds.has(track.id),
+			);
+			skippedAsDuplicates += playlistTracks.length - newTracks.length;
+
+			if (newTracks.length === 0) continue;
+
 			setProgress((prev) => ({
 				...prev,
 				stage: "add",
-				currentAction: `Adding ${playlistTracks.length} tracks to "${playlistName}"...`,
+				currentAction: `Adding ${newTracks.length} tracks to "${playlistName}"...`,
 			}));
 
 			await addTracksToPlaylist({
 				data: {
 					playlistIds: [playlistId],
-					trackIds: playlistTracks.map((track) => track.id),
+					trackIds: newTracks.map((track) => track.id),
 				},
 			});
 
 			addedPerPlaylist.push({
 				id: playlistId,
 				name: playlistName,
-				tracks: playlistTracks,
+				tracks: newTracks,
 			});
 
 			setProgress((prev) => ({
@@ -279,6 +296,12 @@ export default function DistributeLikedSongsButton() {
 		if (unmatched.length > 0) {
 			toast.info(
 				`${unmatched.length} tracks didn't fit any playlist and were skipped`,
+			);
+		}
+
+		if (skippedAsDuplicates > 0) {
+			toast.info(
+				`${skippedAsDuplicates} tracks were already in their playlist and were skipped`,
 			);
 		}
 	};
