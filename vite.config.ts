@@ -1,8 +1,7 @@
 // vp migrate: merged .oxlintrc.json (01b2b8d7a528a29f20c1e5ffe9103c87).
-import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import viteReact, { reactCompilerPreset } from "@vitejs/plugin-react";
+import viteReact from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
 import { lazyPlugins } from "vite-plus";
 import { voidPlugin } from "void";
@@ -77,10 +76,7 @@ export default defineConfig(({ mode }) => {
 			tailwindcss(),
 			voidPlugin(),
 			tanstackStart(),
-			viteReact(),
-			babel({
-				presets: [reactCompilerPreset()],
-			}),
+			viteReact({ compiler: true }),
 		]),
 		resolve: {
 			tsconfigPaths: true,
