@@ -11,9 +11,7 @@ interface __BaseEnv_Env {
 	SPOTIFY_CLIENT_ID: string;
 	SPOTIFY_CLIENT_SECRET: string;
 	NGROK_AUTHTOKEN: string;
-	OPENROUTER_API_KEY: string;
-}
-declare namespace Cloudflare {
+}declare namespace Cloudflare {
 	interface Env extends __BaseEnv_Env {}
 }
 interface Env extends __BaseEnv_Env {}
@@ -21,7 +19,7 @@ type StringifyValues<EnvType extends Record<string, unknown>> = {
 	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
 };
 declare namespace NodeJS {
-	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "CLOUDFLARE_ACCOUNT_ID" | "CLOUDFLARE_DATABASE_ID" | "CLOUDFLARE_D1_TOKEN" | "BETTER_AUTH_SECRET" | "BETTER_AUTH_URL" | "SPOTIFY_CLIENT_ID" | "SPOTIFY_CLIENT_SECRET" | "NGROK_AUTHTOKEN" | "OPENROUTER_API_KEY">> {}
+	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "CLOUDFLARE_ACCOUNT_ID" | "CLOUDFLARE_DATABASE_ID" | "CLOUDFLARE_D1_TOKEN" | "BETTER_AUTH_SECRET" | "BETTER_AUTH_URL" | "SPOTIFY_CLIENT_ID" | "SPOTIFY_CLIENT_SECRET" | "NGROK_AUTHTOKEN">> {}
 }
 declare module "*.txt" {
 	const value: string;

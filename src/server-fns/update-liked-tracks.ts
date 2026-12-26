@@ -21,8 +21,8 @@ export const updateLikedTracks = createServerFn({ method: "POST" })
 			throw new Error("Need tracks");
 		}
 
-		// Process tracks in batches of 40
-		const batchSize = 40;
+		// Process tracks in batches of 50 (Spotify's max per request)
+		const batchSize = 50;
 		const trackBatches = [];
 
 		for (let i = 0; i < data.trackIds.length; i += batchSize) {
@@ -30,11 +30,7 @@ export const updateLikedTracks = createServerFn({ method: "POST" })
 		}
 
 		for (const trackBatch of trackBatches) {
-			const formattedTrackIds = trackBatch.map(
-				(trackId) => `spotify:track:${trackId}`,
-			);
-
-			const endpoint = `/me/library`;
+			const endpoint = `/me/tracks`;
 
 			const { error } = await betterFetch(endpoint, {
 				method: data.action === "ADD" ? "PUT" : "DELETE",
@@ -43,7 +39,7 @@ export const updateLikedTracks = createServerFn({ method: "POST" })
 					Authorization: `Bearer ${session.user.accessToken}`,
 				},
 				query: {
-					uris: formattedTrackIds.join(","),
+					ids: trackBatch.join(","),
 				},
 			});
 

@@ -19,8 +19,7 @@ type Props = {
 export default function TracksTableActions(props: Props) {
 	const { session } = useRouteContext({ from: "/_protected" });
 	const isOwner =
-		!!props.playlistOwnerId &&
-		props.playlistOwnerId === session.user.accountId;
+		!!props.playlistOwnerId && props.playlistOwnerId === session.user.accountId;
 
 	return (
 		<div className="flex items-center gap-4">

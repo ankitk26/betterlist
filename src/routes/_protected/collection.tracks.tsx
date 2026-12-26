@@ -5,7 +5,6 @@ import { Image } from "@unpic/react";
 import { useMemo } from "react";
 import AddToPlaylistButton from "~/components/add-to-playlist-button";
 import DeletePlaylistTracksButton from "~/components/delete-playlist-tracks-button";
-import DistributeLikedSongsButton from "~/components/distribute-liked-songs-button";
 import TracksTable from "~/components/tracks-table";
 import TracksTableSkeleton from "~/components/tracks-table-skeleton";
 import { Button } from "~/components/ui/button";
@@ -84,7 +83,6 @@ function RouteComponent() {
 
 			<div className="flex items-center gap-4">
 				<AddToPlaylistButton />
-				<DistributeLikedSongsButton />
 				<DeletePlaylistTracksButton playlistId={LIKED_SONGS_PLAYLIST_ID} />
 			</div>
 

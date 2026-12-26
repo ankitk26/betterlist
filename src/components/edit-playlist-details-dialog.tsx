@@ -184,7 +184,9 @@ export default function EditPlaylistDetailsDialog({
 					</Button>
 				}
 			/>
-			<DialogContent className={canEditDetails ? "sm:max-w-2xl" : "sm:max-w-md"}>
+			<DialogContent
+				className={canEditDetails ? "sm:max-w-2xl" : "sm:max-w-md"}
+			>
 				<DialogHeader className="pb-4">
 					<DialogTitle>
 						{canEditDetails ? "Update Playlist Details" : "Playlist Tags"}
@@ -227,8 +229,8 @@ export default function EditPlaylistDetailsDialog({
 						/>
 						<p className="text-xs text-muted-foreground">
 							Up to {MAX_TAGS_PER_PLAYLIST} tags, {MAX_TAG_LENGTH} characters
-							each. Tags are only yours and help the distribute feature pick
-							the right playlist.
+							each. Tags are only yours and help the distribute feature pick the
+							right playlist.
 						</p>
 						{tags.length > 0 && (
 							<div className="flex flex-wrap gap-2">

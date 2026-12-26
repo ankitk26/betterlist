@@ -173,7 +173,11 @@ export default function RemoveDuplicatesButton({ playlistId, tracks }: Props) {
 		<Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
 			<DialogTrigger
 				render={
-					<Button size="xs" variant="destructive" disabled={!doesPlaylistHaveDuplicates}>
+					<Button
+						size="xs"
+						variant="destructive"
+						disabled={!doesPlaylistHaveDuplicates}
+					>
 						Remove duplicates
 					</Button>
 				}

@@ -47,9 +47,7 @@ export default function RemovePlaylistRangeDialog({
 			queryClient.invalidateQueries({ queryKey: ["user_playlists"] });
 
 			setIsOpen(false);
-			toast.success(
-				`Removed ${removed} ${removed === 1 ? "track" : "tracks"}`,
-			);
+			toast.success(`Removed ${removed} ${removed === 1 ? "track" : "tracks"}`);
 		},
 		onError: (error) => {
 			toast.error("Couldn't remove those rows", {
@@ -78,7 +76,11 @@ export default function RemovePlaylistRangeDialog({
 	return (
 		<Dialog onOpenChange={handleOpenChange} open={isOpen}>
 			<DialogTrigger
-				render={<Button size="xs" variant="destructive">Remove range</Button>}
+				render={
+					<Button size="xs" variant="destructive">
+						Remove range
+					</Button>
+				}
 			/>
 			<DialogContent className="sm:max-w-md">
 				<DialogHeader className="pb-4">
