@@ -126,9 +126,13 @@ export default function EditPlaylistDetailsDialog({
 		},
 		onError: () => {
 			toast.error("Something went wrong");
-			queryClient.invalidateQueries({ queryKey: ["user_playlists"] });
-			queryClient.invalidateQueries({ queryKey: ["playlist", playlistId] });
-			queryClient.invalidateQueries({ queryKey: playlistTagsQuery.queryKey });
+			void queryClient.invalidateQueries({ queryKey: ["user_playlists"] });
+			void queryClient.invalidateQueries({
+				queryKey: ["playlist", playlistId],
+			});
+			void queryClient.invalidateQueries({
+				queryKey: playlistTagsQuery.queryKey,
+			});
 		},
 	});
 

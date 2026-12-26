@@ -45,10 +45,10 @@ export default function DeletePlaylistTracksButton({
 		mutationFn: deleteTracksFromPlaylist,
 		onSuccess: () => {
 			toast("Deleting tracks");
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: playlistByIdQuery(playlistId).queryKey,
 			});
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: userPlaylistsQuery.queryKey,
 			});
 			clearAll();
@@ -65,10 +65,10 @@ export default function DeletePlaylistTracksButton({
 		mutationFn: updateLikedTracks,
 		onSuccess: () => {
 			toast("Deleting tracks");
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: likedSongsCountQuery.queryKey,
 			});
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: likedSongsInfiniteQuery.queryKey,
 			});
 			clearAll();

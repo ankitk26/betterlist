@@ -1,24 +1,14 @@
-import { readFileSync } from "node:fs";
-import { cloudflare } from "@cloudflare/vite-plugin";
+// vp migrate: merged .oxlintrc.json (01b2b8d7a528a29f20c1e5ffe9103c87).
 import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
+import { lazyPlugins } from "vite-plus";
+import { voidPlugin } from "void";
 
 export default defineConfig(({ mode }) => {
 	const env = loadEnv(mode, process.cwd(), "");
-
-	// .dev.vars (Cloudflare's secret file) isn't covered by loadEnv
-	try {
-		const devVars = readFileSync(".dev.vars", "utf8");
-		for (const line of devVars.split("\n")) {
-			const match = line.match(/^([A-Z0-9_]+)\s*=\s*"?([^"#\r\n]*)"?/);
-			if (match && !(match[1] in env)) env[match[1]] = match[2].trim();
-		}
-	} catch {
-		// no .dev.vars file, that's fine
-	}
 
 	/**
 	 * Starts an ngrok tunnel to the dev server and prints the public URL.
@@ -52,16 +42,46 @@ export default defineConfig(({ mode }) => {
 	}
 
 	return {
-		plugins: [
+		fmt: {
+			ignorePatterns: ["pnpm-lock.yaml", "src/routeTree.gen.ts"],
+			useTabs: true,
+			tabWidth: 2,
+			printWidth: 80,
+			sortImports: {
+				newlinesBetween: false,
+			},
+			sortTailwindcss: {
+				stylesheet: "./src/app.css",
+				functions: ["clsx", "cn", "cva"],
+			},
+		},
+		lint: {
+			ignorePatterns: ["src/routeTree.gen.ts"],
+			options: {
+				typeAware: true,
+				typeCheck: true,
+			},
+			rules: {
+				"vite-plus/prefer-vite-plus-imports": "error",
+				"vite-plus/vitest-matcher-types": "error",
+			},
+			jsPlugins: [
+				{
+					name: "vite-plus",
+					specifier: "vite-plus/oxlint-plugin",
+				},
+			],
+		},
+		plugins: lazyPlugins(() => [
 			...(mode === "development" ? [ngrokTunnel()] : []),
 			tailwindcss(),
-			cloudflare({ viteEnvironment: { name: "ssr" } }),
+			voidPlugin(),
 			tanstackStart(),
 			viteReact(),
 			babel({
 				presets: [reactCompilerPreset()],
 			}),
-		],
+		]),
 		resolve: {
 			tsconfigPaths: true,
 		},

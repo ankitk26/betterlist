@@ -85,20 +85,20 @@ export default function AddToPlaylistButton() {
 			// Success - invalidate queries
 			if (hasPlaylists) {
 				for (const playlistId of selectedPlaylists) {
-					queryClient.invalidateQueries({
+					void queryClient.invalidateQueries({
 						queryKey: playlistByIdQuery(playlistId).queryKey,
 					});
 				}
-				queryClient.invalidateQueries({
+				void queryClient.invalidateQueries({
 					queryKey: userPlaylistsQuery.queryKey,
 				});
 			}
 
 			if (hasLikedSongs) {
-				queryClient.invalidateQueries({
+				void queryClient.invalidateQueries({
 					queryKey: likedSongsCountQuery.queryKey,
 				});
-				queryClient.invalidateQueries({
+				void queryClient.invalidateQueries({
 					queryKey: likedSongsInfiniteQuery.queryKey,
 				});
 			}

@@ -104,7 +104,7 @@ export default function RemoveDuplicatesButton({ playlistId, tracks }: Props) {
 			await addTracksMutation.mutateAsync({
 				data: { trackIds, playlistIds: [playlistId] },
 			});
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: playlistTracksInfiniteQuery(playlistId).queryKey,
 			});
 			toast.success("Duplicates are removed!");
@@ -132,7 +132,7 @@ export default function RemoveDuplicatesButton({ playlistId, tracks }: Props) {
 			await removeDuplicatesMutation.mutateAsync({
 				data: { playlistId, duplicates },
 			});
-			queryClient.invalidateQueries({
+			void queryClient.invalidateQueries({
 				queryKey: playlistTracksInfiniteQuery(playlistId).queryKey,
 			});
 			toast.success("Duplicates are removed!");

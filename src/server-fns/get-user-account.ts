@@ -1,11 +1,11 @@
 import { betterFetch } from "@better-fetch/fetch";
+import { account } from "@schema";
 import { createServerFn } from "@tanstack/react-start";
 import type { Session } from "better-auth";
-import { env } from "cloudflare:workers";
 import { eq } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/d1";
+import { db } from "void/db";
+import { env } from "void/env";
 import { z } from "zod";
-import { account } from "~/db/auth-schema";
 
 const getNewExpiryDate = (expiresIn: number) => {
 	const currentTime = Date.now();
@@ -21,8 +21,6 @@ const refreshTokenFromSpotify = createServerFn({ method: "POST" })
 		}),
 	)
 	.handler(async ({ data: { refreshToken, userId } }) => {
-		const db = drizzle(env.DB);
-
 		const { data: responseData, error } = await betterFetch<{
 			access_token: string;
 			expires_in: number;
@@ -70,8 +68,6 @@ const refreshTokenFromSpotify = createServerFn({ method: "POST" })
 export const getUserAccount = createServerFn({ method: "GET" })
 	.validator((session: Session) => session)
 	.handler(async ({ data: session }) => {
-		const db = drizzle(env.DB);
-
 		let accountData;
 		try {
 			accountData = await db

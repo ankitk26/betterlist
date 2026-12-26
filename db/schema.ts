@@ -1,4 +1,11 @@
-import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import {
+	integer,
+	primaryKey,
+	sqliteTable,
+	text,
+} from "drizzle-orm/sqlite-core";
+
+// Better Auth tables (source of truth for @better-auth/cli generate)
 
 export const user = sqliteTable("user", {
 	id: text("id").primaryKey(),
@@ -49,3 +56,20 @@ export const verification = sqliteTable("verification", {
 	createdAt: text("createdAt"),
 	updatedAt: text("updatedAt"),
 });
+
+// App tables
+
+export const playlistTag = sqliteTable(
+	"playlist_tag",
+	{
+		userId: text("userId")
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		playlistId: text("playlistId").notNull(),
+		tag: text("tag").notNull(),
+		createdAt: text("createdAt").notNull(),
+	},
+	(table) => [
+		primaryKey({ columns: [table.userId, table.playlistId, table.tag] }),
+	],
+);

@@ -1,7 +1,7 @@
 # AGENTS.md - Betterlist
 
-- **IMPORTANT: Use `bun` for all commands, NOT npm.**
-- **NEVER run `bun run build` or `bun run deploy`. Never build the project.**
+- **IMPORTANT: Use `pnpm` for all commands, NOT npm or bun.**
+- **NEVER run `pnpm run build` or `pnpm run deploy`. Never build the project.**
 - Do not use useMemo or useCallback. This project uses React Compiler
 
 ## Available Scripts
@@ -10,14 +10,14 @@
 
 ## Tools & Libraries
 
-- **Runtime**: Bun
+- **Runtime**: Node.js (package manager: pnpm)
 - **Framework**: TanStack Start
 - **Router**: TanStack Router (file-based)
 - **Data**: TanStack Query
-- **Build**: Vite
-- **Deploy**: Cloudflare Workers (Wrangler)
+- **Build**: Vite + Void (`voidPlugin`)
+- **Deploy**: Void (`void deploy --platform cloudflare`) — never `wrangler`
 - **Auth**: Better Auth (Spotify OAuth)
-- **Database**: Drizzle ORM + Cloudflare D1
+- **Database**: `void/db` (Drizzle over D1), schema source in `db/schema.ts`
 - **Styling**: Tailwind CSS v4
 - **UI**: Base UI + shadcn/ui
 - **Icons**: Phosphor Icons

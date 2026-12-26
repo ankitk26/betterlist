@@ -1,10 +1,13 @@
 import { betterAuth } from "better-auth";
 import { customSession } from "better-auth/plugins";
-import { env } from "cloudflare:workers";
+import { env as bindings } from "cloudflare:workers";
+import { env } from "void/env";
 import { getUserAccount } from "../server-fns/get-user-account";
 
 export const auth = betterAuth({
-	database: env.DB,
+	database: bindings.DB,
+	secret: env.BETTER_AUTH_SECRET,
+	baseURL: env.BETTER_AUTH_URL,
 	session: {
 		expiresIn: 60 * 60 * 24 * 7, // 7 days
 		updateAge: 60 * 60 * 24, // 1 day (every 1 day the session expiration is updated)
@@ -16,8 +19,8 @@ export const auth = betterAuth({
 
 	socialProviders: {
 		spotify: {
-			clientId: process.env.SPOTIFY_CLIENT_ID as string,
-			clientSecret: process.env.SPOTIFY_CLIENT_SECRET as string,
+			clientId: env.SPOTIFY_CLIENT_ID,
+			clientSecret: env.SPOTIFY_CLIENT_SECRET,
 			scope: [
 				"user-read-recently-played",
 				"user-read-playback-state",

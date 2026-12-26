@@ -43,8 +43,10 @@ export default function RemovePlaylistRangeDialog({
 	const removeRangeMutation = useMutation({
 		mutationFn: removePlaylistRange,
 		onSuccess: ({ removed }) => {
-			queryClient.invalidateQueries({ queryKey: ["playlist", playlistId] });
-			queryClient.invalidateQueries({ queryKey: ["user_playlists"] });
+			void queryClient.invalidateQueries({
+				queryKey: ["playlist", playlistId],
+			});
+			void queryClient.invalidateQueries({ queryKey: ["user_playlists"] });
 
 			setIsOpen(false);
 			toast.success(`Removed ${removed} ${removed === 1 ? "track" : "tracks"}`);

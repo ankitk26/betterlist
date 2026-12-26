@@ -1,0 +1,73 @@
+{
+	"version": 1,
+	"source": {
+		"$schema": "node_modules/wrangler/config-schema.json",
+		"name": "betterlist",
+		"compatibility_date": "2025-09-02",
+		"compatibility_flags": ["nodejs_compat"],
+		"workers_dev": true,
+		"preview_urls": true,
+		"routes": [],
+		"main": "@tanstack/react-start/server-entry",
+		"d1_databases": [
+			{
+				"binding": "DB",
+				"database_name": "betterlist",
+				"database_id": "ac9a92ce-d978-484a-945a-d3915faa69c5",
+				"remote": true
+			}
+		],
+		"observability": {
+			"enabled": false,
+			"head_sampling_rate": 1,
+			"logs": {
+				"enabled": true,
+				"head_sampling_rate": 1,
+				"persist": true,
+				"invocation_logs": true
+			},
+			"traces": {
+				"enabled": false,
+				"persist": true,
+				"head_sampling_rate": 1
+			}
+		},
+		"account_id": "111fb96a1edafc0fbf78a757ae7911e3"
+	},
+	"resolved": {
+		"$schema": "node_modules/wrangler/config-schema.json",
+		"name": "betterlist",
+		"compatibility_date": "2025-09-02",
+		"compatibility_flags": ["nodejs_compat"],
+		"main": "@tanstack/react-start/server-entry",
+		"d1_databases": [
+			{
+				"binding": "DB",
+				"database_name": "betterlist",
+				"database_id": "ac9a92ce-d978-484a-945a-d3915faa69c5",
+				"remote": true,
+				"migrations_dir": "./db/migrations"
+			}
+		],
+		"observability": {
+			"enabled": false,
+			"head_sampling_rate": 1,
+			"logs": {
+				"enabled": true,
+				"head_sampling_rate": 1,
+				"persist": true,
+				"invocation_logs": true
+			},
+			"traces": {
+				"enabled": false,
+				"persist": true,
+				"head_sampling_rate": 1
+			}
+		},
+		"account_id": "111fb96a1edafc0fbf78a757ae7911e3",
+		"workers_dev": true,
+		"preview_urls": true,
+		"routes": []
+	},
+	"text": "{\n  \"$schema\": \"node_modules/wrangler/config-schema.json\",\n  \"name\": \"betterlist\",\n  \"compatibility_date\": \"2025-09-02\",\n  \"compatibility_flags\": [\n    \"nodejs_compat\"\n  ],\n  \"main\": \"@tanstack/react-start/server-entry\",\n  \"d1_databases\": [\n    {\n      \"binding\": \"DB\",\n      \"database_name\": \"betterlist\",\n      \"database_id\": \"ac9a92ce-d978-484a-945a-d3915faa69c5\",\n      \"remote\": true,\n      \"migrations_dir\": \"./db/migrations\"\n    }\n  ],\n  \"observability\": {\n    \"enabled\": false,\n    \"head_sampling_rate\": 1,\n    \"logs\": {\n      \"enabled\": true,\n      \"head_sampling_rate\": 1,\n      \"persist\": true,\n      \"invocation_logs\": true\n    },\n    \"traces\": {\n      \"enabled\": false,\n      \"persist\": true,\n      \"head_sampling_rate\": 1\n    }\n  },\n  \"account_id\": \"111fb96a1edafc0fbf78a757ae7911e3\",\n  \"workers_dev\": true,\n  \"preview_urls\": true,\n  \"routes\": []\n}\n"
+}

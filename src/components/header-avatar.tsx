@@ -18,7 +18,7 @@ export default function HeaderAvatar() {
 	const navigate = useNavigate();
 
 	const handleSignOut = async () => {
-		navigate({ to: "/login" });
+		void navigate({ to: "/login" });
 		await authClient.signOut();
 	};
 

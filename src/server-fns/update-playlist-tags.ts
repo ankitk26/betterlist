@@ -1,9 +1,8 @@
+import { playlistTag } from "@schema";
 import { createServerFn } from "@tanstack/react-start";
-import { env } from "cloudflare:workers";
 import { and, eq } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/d1";
+import { db } from "void/db";
 import { z } from "zod";
-import { playlistTag } from "~/db/app-schema";
 import {
 	MAX_TAG_LENGTH,
 	MAX_TAGS_PER_PLAYLIST,
@@ -26,7 +25,6 @@ export const updatePlaylistTags = createServerFn({ method: "POST" })
 
 		const userId = session.user.id;
 		const normalizedTags = normalizePlaylistTags(tags);
-		const db = drizzle(env.DB);
 
 		const clearExisting = db
 			.delete(playlistTag)

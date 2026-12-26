@@ -1,6 +1,6 @@
 # betterlist
 
-betterlist is a Spotify playlist management app built with TanStack Start.
+betterlist is a Spotify playlist management app built with TanStack Start, deployed with Void.
 
 ## Features
 
@@ -30,9 +30,9 @@ betterlist is a Spotify playlist management app built with TanStack Start.
 
 **Backend**
 
-- [Cloudflare Workers](https://workers.cloudflare.com/) - Edge computing platform
+- [Void](https://void.cloud) - Build, database, and deployment platform (Cloudflare target)
 - [Better Auth](https://www.better-auth.com/) - Authentication library
-- [Drizzle ORM](https://orm.drizzle.team/) - Database ORM
+- [Drizzle ORM](https://orm.drizzle.team/) via `void/db` - Database access
 - [Cloudflare D1](https://developers.cloudflare.com/d1/) - SQLite database
 - [Spotify Web API](https://developer.spotify.com/documentation/web-api) - Music data API
 
@@ -41,7 +41,7 @@ betterlist is a Spotify playlist management app built with TanStack Start.
 ### Prerequisites
 
 - Node.js 18+
-- [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/)
+- [pnpm](https://pnpm.io/)
 - Cloudflare account
 - Spotify Developer account
 
@@ -57,73 +57,65 @@ betterlist is a Spotify playlist management app built with TanStack Start.
 2. Install dependencies:
 
    ```bash
-   bun install
-   # or
-   npm install
+   pnpm install
    ```
 
-3. Authenticate with Cloudflare:
+3. Connect your Cloudflare account:
 
    ```bash
-   npx wrangler login
+   pnpm exec void connect --platform cloudflare
    ```
 
-4. Create a D1 database:
-
-   ```bash
-   npx wrangler d1 create betterlist
-   ```
-
-5. Create a `.dev.vars` file in the root directory:
+4. Create a `.env` file in the root directory:
 
    ```env
-   # Cloudflare (Required)
-   CLOUDFLARE_ACCOUNT_ID=your_cloudflare_account_id
-   CLOUDFLARE_DATABASE_ID=your_d1_database_id
-   CLOUDFLARE_D1_TOKEN=your_cloudflare_api_token
-
    # Better Auth (Required)
    BETTER_AUTH_SECRET=your_random_secret_key
-   BETTER_AUTH_URL=<ngrok_url>
+   BETTER_AUTH_URL=<public_dev_url>
 
    # Spotify OAuth (Required)
    SPOTIFY_CLIENT_ID=your_spotify_client_id
    SPOTIFY_CLIENT_SECRET=your_spotify_client_secret
+
+   # Dev tooling (optional)
+   NGROK_AUTHTOKEN=your_ngrok_authtoken
    ```
 
-6. Set up the database schema:
+   Environment names are declared in `env.ts`; set production values with
+   `void secret put <NAME>`.
+
+5. Set up the database schema (local D1):
 
    ```bash
-   npx drizzle-kit push
+   pnpm exec void db push
    ```
 
-7. Start ngrok tunnel (in a separate terminal):
+6. Start ngrok tunnel (in a separate terminal):
 
    ```bash
    ngrok http 3000
    ```
 
-8. Run the development server:
+7. Run the development server:
 
    ```bash
-   bun run dev
-   # or
-   npm run dev
+   pnpm run dev
    ```
 
-9. Open your browser and navigate to your ngrok URL
+8. Open your browser and navigate to your ngrok URL
 
 ## Deployment
 
 Deploy to Cloudflare Workers:
 
 ```bash
-bun run deploy
-# or
-npm run deploy
+pnpm run deploy
 ```
 
-This builds the app and deploys it to Cloudflare Workers using the configuration in `wrangler.jsonc`.
+This builds the app and deploys it via Void using the configuration in
+`void.config.ts`. Schema changes follow the `void db` workflow:
+`void db generate`, review the generated migration in `db/migrations/`,
+commit it, then deploy — Void applies it to the remote database.
 
 ### Setup ngrok Tunnel
 
@@ -149,10 +141,10 @@ This builds the app and deploys it to Cloudflare Workers using the configuration
 - `dev` - Start the development server
 - `build` - Build for production
 - `preview` - Preview the production build locally
-- `deploy` - Build and deploy to Cloudflare Workers
-- `cf-typegen` - Generate Cloudflare Workers types
+- `deploy` - Build and deploy via Void (`void deploy --platform cloudflare`)
+- `lint` - Lint with oxlint
 - `fmt` - Format code with oxfmt
-- `fmt:check` - Check code formatting
+- `types` - Typecheck with tsc
 
 ## Support
 

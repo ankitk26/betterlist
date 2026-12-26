@@ -1,8 +1,7 @@
+import { playlistTag } from "@schema";
 import { createServerFn } from "@tanstack/react-start";
-import { env } from "cloudflare:workers";
 import { asc, eq } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/d1";
-import { playlistTag } from "~/db/app-schema";
+import { db } from "void/db";
 import { getAuthSession } from "./get-auth-session";
 
 export const getPlaylistTags = createServerFn({ method: "GET" }).handler(
@@ -11,8 +10,6 @@ export const getPlaylistTags = createServerFn({ method: "GET" }).handler(
 		if (!session) {
 			throw new Error("Invalid request");
 		}
-
-		const db = drizzle(env.DB);
 
 		const rows = await db
 			.select({
