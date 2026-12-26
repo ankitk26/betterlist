@@ -2,7 +2,7 @@ import { betterAuth } from "better-auth";
 import { customSession } from "better-auth/plugins";
 import { env as bindings } from "cloudflare:workers";
 import { env } from "void/env";
-import { getUserAccount } from "../server-fns/get-user-account";
+import { fetchUserAccount } from "../server-fns/get-user-account";
 
 export const auth = betterAuth({
 	database: bindings.DB,
@@ -43,7 +43,7 @@ export const auth = betterAuth({
 
 	plugins: [
 		customSession(async ({ session: authSession, user: authUser }) => {
-			const { token, accountId } = await getUserAccount({ data: authSession });
+			const { token, accountId } = await fetchUserAccount(authSession);
 			if (!token) {
 				return {
 					session: authSession,
