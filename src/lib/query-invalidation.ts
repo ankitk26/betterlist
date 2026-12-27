@@ -1,8 +1,9 @@
 import type { QueryClient } from "@tanstack/react-query";
 import {
-	likedSongsCountQuery,
+	likedSongsCountKeys,
 	likedSongsInfiniteQuery,
-	userPlaylistsQuery,
+	playlistKeys,
+	userPlaylistsKeys,
 } from "~/queries";
 
 /**
@@ -15,18 +16,18 @@ export function invalidatePlaylistData(
 ) {
 	if (playlistId) {
 		void queryClient.invalidateQueries({
-			queryKey: ["playlist", playlistId],
+			queryKey: playlistKeys.parts(playlistId),
 		});
 	}
 	void queryClient.invalidateQueries({
-		queryKey: userPlaylistsQuery.queryKey,
+		queryKey: userPlaylistsKeys.all,
 	});
 }
 
 /** Invalidates the liked songs list and its sidebar count. */
 export function invalidateLikedSongs(queryClient: QueryClient) {
 	void queryClient.invalidateQueries({
-		queryKey: likedSongsCountQuery.queryKey,
+		queryKey: likedSongsCountKeys.all,
 	});
 	void queryClient.invalidateQueries({
 		queryKey: likedSongsInfiniteQuery.queryKey,

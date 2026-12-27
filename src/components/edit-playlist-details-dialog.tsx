@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "~/components/ui/toast";
 import { invalidatePlaylistData } from "~/lib/query-invalidation";
+import { playlistKeys, userPlaylistsKeys } from "~/queries";
 import { updatePlaylistDetails } from "~/server-fns/update-playlist-details";
 import type { Playlist } from "~/types";
 import PendingButton from "./pending-button";
@@ -64,7 +65,7 @@ export default function EditPlaylistDetailsDialog({
 		},
 		onSuccess: ({ name, description }) => {
 			queryClient.setQueryData<Playlist[]>(
-				["user_playlists"],
+				userPlaylistsKeys.all,
 				(oldRecord = []) =>
 					oldRecord.map((playlist) =>
 						playlist.id === playlistId
@@ -74,7 +75,7 @@ export default function EditPlaylistDetailsDialog({
 			);
 
 			queryClient.setQueryData<Playlist>(
-				["playlist", playlistId],
+				playlistKeys.parts(playlistId),
 				(oldRecord) =>
 					oldRecord ? { ...oldRecord, name, description } : oldRecord,
 			);
