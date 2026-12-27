@@ -8,6 +8,10 @@ export default function ArtistDiscography() {
 	const { artistId } = useParams({ from: "/_authenticated/artists/$artistId" });
 	const { data, isPending } = useQuery(artistDiscographyQuery(artistId));
 
+	if (!isPending && data && data.length === 0) {
+		return null;
+	}
+
 	return (
 		<div>
 			<h4>Discography</h4>

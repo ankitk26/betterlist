@@ -15,6 +15,10 @@ export default function ArtistAlbumGroup({ title, group }: Props) {
 		artistAlbumGroupQuery({ artistId, group }),
 	);
 
+	if (!isPending && data && data.length === 0) {
+		return null;
+	}
+
 	return (
 		<div>
 			<h4>{title}</h4>
