@@ -10,7 +10,6 @@ type Props = {
 	playlistId?: string;
 	playlistName?: string;
 	playlistDescription?: string;
-	playlistTags?: string[];
 	totalTracks?: number;
 	tracks?: Track[];
 	playlistOwnerId?: string;
@@ -25,18 +24,13 @@ export default function TracksTableActions(props: Props) {
 		<div className="flex items-center gap-4">
 			<AddToPlaylistButton />
 
-			{props.playlistId && (
-				<EditPlaylistDetailsDialog
-					canEditDetails={isOwner}
-					currentDescription={props.playlistDescription ?? ""}
-					currentName={props.playlistName ?? ""}
-					currentTags={props.playlistTags ?? []}
-					playlistId={props.playlistId}
-				/>
-			)}
-
 			{props.playlistId && isOwner && (
 				<>
+					<EditPlaylistDetailsDialog
+						currentDescription={props.playlistDescription ?? ""}
+						currentName={props.playlistName ?? ""}
+						playlistId={props.playlistId}
+					/>
 					<RemovePlaylistRangeDialog
 						playlistId={props.playlistId}
 						totalTracks={props.totalTracks ?? 0}

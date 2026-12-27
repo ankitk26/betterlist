@@ -11,7 +11,6 @@ import { getAuthSession } from "~/server-fns/get-auth-session";
 import { getLikedSongs } from "~/server-fns/get-liked-songs";
 import { getLikedSongsCount } from "~/server-fns/get-liked-songs-count";
 import { getPlaylistById } from "~/server-fns/get-playlist-by-id";
-import { getPlaylistTags } from "~/server-fns/get-playlist-tags";
 import { getPlaylistTracks } from "~/server-fns/get-playlist-tracks";
 import { getRecentlyPlayed } from "~/server-fns/get-recently-played";
 import {
@@ -44,11 +43,6 @@ export const likedSongsCountQuery = queryOptions({
 export const userPlaylistsQuery = queryOptions({
 	queryKey: ["user_playlists"],
 	queryFn: () => getUserPlaylists(),
-});
-
-export const playlistTagsQuery = queryOptions({
-	queryKey: ["playlist_tags"],
-	queryFn: () => getPlaylistTags(),
 });
 
 export const userAlbumsQuery = queryOptions({

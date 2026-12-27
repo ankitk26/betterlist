@@ -7,11 +7,7 @@ import SquareCoverPageSkeleton from "~/components/square-cover-page-skeleton";
 import TracksTable from "~/components/tracks-table";
 import TracksTableActions from "~/components/tracks-table-actions";
 import { Button } from "~/components/ui/button";
-import {
-	playlistByIdQuery,
-	playlistTagsQuery,
-	playlistTracksInfiniteQuery,
-} from "~/queries";
+import { playlistByIdQuery, playlistTracksInfiniteQuery } from "~/queries";
 
 export const Route = createFileRoute("/_protected/playlists/$playlistId")({
 	component: RouteComponent,
@@ -22,8 +18,6 @@ function RouteComponent() {
 	const { data: playlist, isPending: isPlaylistPending } = useQuery(
 		playlistByIdQuery(playlistId),
 	);
-	const { data: tagsByPlaylist, isPending: isTagsPending } =
-		useQuery(playlistTagsQuery);
 
 	const {
 		data: tracksData,
@@ -40,18 +34,14 @@ function RouteComponent() {
 
 	const totalTracks = tracksData?.pages[0]?.total ?? 0;
 
-	if (isPlaylistPending || isTracksPending || isTagsPending) {
+	if (isPlaylistPending || isTracksPending) {
 		return <SquareCoverPageSkeleton />;
 	}
 
 	return (
 		<div className="space-y-8">
 			{playlist && (
-				<PlaylistHeader
-					playlist={playlist}
-					tags={tagsByPlaylist?.[playlistId] ?? []}
-					trackCount={totalTracks}
-				/>
+				<PlaylistHeader playlist={playlist} trackCount={totalTracks} />
 			)}
 
 			{tracks.length === 0 && (
@@ -71,7 +61,6 @@ function RouteComponent() {
 						playlistId={playlistId}
 						playlistName={playlist?.name ?? ""}
 						playlistDescription={playlist?.description ?? ""}
-						playlistTags={tagsByPlaylist?.[playlistId] ?? []}
 						tracks={tracks}
 						totalTracks={totalTracks}
 						playlistOwnerId={playlist?.owner.id}
