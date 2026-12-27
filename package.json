@@ -11,8 +11,7 @@
 		"fmt": "vp fmt"
 	},
 	"dependencies": {
-		"@fontsource-variable/figtree": "^6.0.0",
-		"@fontsource-variable/geist-mono": "^6.0.0",
+		"@fontsource-variable/manrope": "^6.0.0",
 		"@phosphor-icons/react": "^2.1.10",
 		"@tailwindcss/vite": "^4.3.5",
 		"@tanstack/react-hotkeys": "^1.1.0",
