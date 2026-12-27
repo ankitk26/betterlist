@@ -1,15 +1,15 @@
 import DOMPurify from "dompurify";
-import parse, {
-	attributesToProps,
-	type DOMNode,
-	domToReact,
-} from "html-react-parser";
+import parse, { attributesToProps, domToReact } from "html-react-parser";
+import type { DOMNode } from "html-react-parser";
 
 type CustomDOMNode = DOMNode & {
 	name?: string;
 	attribs?: Record<string, string>;
 	children?: DOMNode[];
 };
+
+const isAnchorNode = (node: DOMNode): node is CustomDOMNode =>
+	typeof node === "object" && "name" in node && node.name === "a";
 
 export default function PlaylistDescription({
 	description,
@@ -25,14 +25,10 @@ export default function PlaylistDescription({
 				}),
 				{
 					replace: (domNode: DOMNode) => {
-						// Type guard to check if node is a custom DOM node with name
-						if (
-							typeof domNode === "object" &&
-							"name" in domNode &&
-							domNode.name === "a"
-						) {
-							const node = domNode as CustomDOMNode;
-							const props = node.attribs ? attributesToProps(node.attribs) : {};
+						if (isAnchorNode(domNode)) {
+							const props = domNode.attribs
+								? attributesToProps(domNode.attribs)
+								: {};
 
 							return (
 								<a
@@ -41,7 +37,7 @@ export default function PlaylistDescription({
 									rel="noopener noreferrer"
 									target="_blank"
 								>
-									{node.children ? domToReact(node.children) : null}
+									{domNode.children ? domToReact(domNode.children) : null}
 								</a>
 							);
 						}

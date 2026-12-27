@@ -1,4 +1,4 @@
-import { Track } from "~/types";
+import type { Track } from "~/types";
 import { Button } from "./ui/button";
 
 type Props = {

@@ -9,7 +9,7 @@ import {
 	useNavigate,
 	useRouter,
 } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useIsHydrated } from "~/lib/use-is-hydrated";
 import { sidebarStore } from "~/stores/sidebar-store";
 import HeaderAvatar from "./header-avatar";
 import SearchInput from "./search-input";
@@ -21,10 +21,7 @@ export default function Header() {
 	const navigate = useNavigate();
 	// canGoBack differs between server and client, so the button only renders
 	// after hydration — otherwise React re-renders the whole tree on mount.
-	const [isHydrated, setIsHydrated] = useState(false);
-	useEffect(() => {
-		setIsHydrated(true);
-	}, []);
+	const isHydrated = useIsHydrated();
 	const showBack = isHydrated && canGoBack;
 
 	return (

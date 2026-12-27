@@ -1,7 +1,7 @@
 import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import CardGrid from "~/components/card-grid";
 import CardItem from "~/components/card-item";
 import SearchFilters from "~/components/search-filters";
@@ -26,12 +26,14 @@ type SearchSearch = {
 	type?: SearchType;
 };
 
-const searchTypes: SearchType[] = searchFilterTags.map((tag) => tag.type);
+const searchTypeStrings = new Set<string>(
+	searchFilterTags.map((tag) => tag.type),
+);
 const isSearchType = (value: unknown): value is SearchType =>
-	typeof value === "string" && searchTypes.includes(value as SearchType);
+	typeof value === "string" && searchTypeStrings.has(value);
 
 export const Route = createFileRoute("/_authenticated/search")({
-	validateSearch: (search: Record<string, unknown>): SearchSearch => {
+	validateSearch: (search): SearchSearch => {
 		return {
 			q: typeof search.q === "string" ? search.q : undefined,
 			type: isSearchType(search.type) ? search.type : undefined,
@@ -49,22 +51,25 @@ function RouteComponent() {
 	const activeType = typeParam ?? "all";
 
 	// Keep the field in sync when q changes from the outside (back/forward).
-	useEffect(() => {
+	const [prevQ, setPrevQ] = useState(q);
+	if (prevQ !== q) {
+		setPrevQ(q);
 		setInput(q);
-	}, [q]);
+	}
 	// The API wants the singular form: tracks -> track, albums -> album, ...
-	const apiType = (activeType === "all" ? "all" : activeType.slice(0, -1)) as
-		| "all"
-		| "track"
-		| "album"
-		| "artist"
-		| "playlist";
+	const singularApiTypes = {
+		tracks: "track",
+		albums: "album",
+		artists: "artist",
+		playlists: "playlist",
+	} as const;
+	const apiType = activeType === "all" ? "all" : singularApiTypes[activeType];
 
 	const { data, isPending } = useQuery({
 		...searchItemsQuery({
 			query: q,
 			type: apiType,
-			...(activeType !== "all" ? { limit: 50 } : {}),
+			...(activeType !== "all" ? { limit: 50 } : null),
 		}),
 		enabled: q.trim() !== "",
 	});
@@ -72,7 +77,9 @@ function RouteComponent() {
 	const handleSubmit = (event: React.FormEvent) => {
 		event.preventDefault();
 		const trimmed = input.trim();
-		if (trimmed === "") return;
+		if (trimmed === "") {
+			return;
+		}
 		void navigate({ to: "/search", search: { q: trimmed, type: activeType } });
 	};
 
@@ -86,7 +93,7 @@ function RouteComponent() {
 		(data.tracks.length > 0 ||
 			data.artists.length > 0 ||
 			data.albums.length > 0 ||
-			data.playlists.filter((playlist) => playlist !== null).length > 0);
+			data.playlists.some((playlist) => playlist !== null));
 
 	return (
 		<section className="flex flex-col items-stretch gap-6">
@@ -228,8 +235,7 @@ function RouteComponent() {
 							{activeType === "playlists" && (
 								<h2 className="pb-2 text-sm font-medium">Playlists</h2>
 							)}
-							{data.playlists.filter((playlist) => playlist !== null).length >
-							0 ? (
+							{data.playlists.some((playlist) => playlist !== null) ? (
 								<CardGrid
 									mobileColumns={2}
 									items={data.playlists.filter((playlist) => playlist !== null)}

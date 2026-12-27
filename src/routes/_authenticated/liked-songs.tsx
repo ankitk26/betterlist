@@ -31,7 +31,9 @@ function RouteComponent() {
 	} = useInfiniteQuery(likedSongsInfiniteQuery);
 
 	const tracks = useMemo(() => {
-		if (!tracksData) return [];
+		if (!tracksData) {
+			return [];
+		}
 		return tracksData.pages.flatMap((page) => page.tracks);
 	}, [tracksData]);
 

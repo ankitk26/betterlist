@@ -1,5 +1,4 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
-import { useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo } from "react";
 import PlaylistHeader from "~/components/playlist-header";
@@ -36,7 +35,9 @@ function RouteComponent() {
 	} = useInfiniteQuery(playlistTracksInfiniteQuery(playlistId));
 
 	const tracks = useMemo(() => {
-		if (!tracksData) return [];
+		if (!tracksData) {
+			return [];
+		}
 		return tracksData.pages.flatMap((page) => page.tracks);
 	}, [tracksData]);
 

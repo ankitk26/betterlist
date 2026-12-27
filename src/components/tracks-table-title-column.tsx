@@ -42,7 +42,7 @@ export default function TracksTableTitleColumn({
 								alt={track.name}
 								className="h-10 w-10 object-contain"
 								height={40}
-								src={track.album.images?.[0].url as string}
+								src={track.album.images?.[0].url}
 								width={40}
 							/>
 						</div>

@@ -17,17 +17,29 @@ export default function HeaderAvatar() {
 	const { session } = useRouteContext({ from: "/_authenticated" });
 	const navigate = useNavigate();
 
+	const handleSignOut = () => {
+		void (async () => {
+			await authClient.signOut();
+			await navigate({ to: "/login" });
+		})().catch((error: unknown) => {
+			console.error("Sign out failed:", error);
+		});
+	};
+
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger
 				render={
-					<button className="flex cursor-pointer items-center gap-3 border border-border bg-card py-1 pr-3 pl-1 transition-colors hover:bg-accent max-lg:px-1">
+					<button
+						className="flex cursor-pointer items-center gap-3 border border-border bg-card py-1 pr-3 pl-1 transition-colors hover:bg-accent max-lg:px-1"
+						type="button"
+					>
 						{session.user.image ? (
 							<Image
 								alt={session.user.name}
 								className="size-6 object-contain"
 								height={28}
-								src={(session.user.image as string) || "/placeholder.svg"}
+								src={session.user.image || "/placeholder.svg"}
 								width={28}
 							/>
 						) : (
@@ -52,10 +64,7 @@ export default function HeaderAvatar() {
 
 					<DropdownMenuItem
 						className="flex cursor-pointer items-center gap-2 text-xs text-muted-foreground"
-						onClick={async () => {
-							await authClient.signOut();
-							await navigate({ to: "/login" });
-						}}
+						onClick={handleSignOut}
 					>
 						<SignOutIcon className="size-3" />
 						Sign Out

@@ -1,9 +1,21 @@
 import { XIcon } from "@phosphor-icons/react/dist/ssr";
-import { type MouseEvent } from "react";
+import type { MouseEvent } from "react";
 import { useSelector } from "~/stores/react";
 import { sidebarStore } from "~/stores/sidebar-store";
 import { SidebarContent } from "./sidebar";
 import { Button } from "./ui/button";
+
+// Navigating away from within the drawer should always close it.
+const isElementWithClosest = (
+	target: EventTarget | null,
+): target is HTMLElement =>
+	typeof target === "object" && target !== null && "closest" in target;
+
+const handlePanelClick = (event: MouseEvent<HTMLDivElement>) => {
+	if (isElementWithClosest(event.target) && event.target.closest("a")) {
+		sidebarStore.actions.setMobileOpen(false);
+	}
+};
 
 /**
  * Mobile-only slide-in drawer that reuses `SidebarContent`.
@@ -14,14 +26,9 @@ import { Button } from "./ui/button";
 export default function MobileSidebar() {
 	const isOpen = useSelector(sidebarStore, (store) => store.mobileOpen);
 
-	if (!isOpen) return null;
-
-	// Navigating away from within the drawer should always close it.
-	const handlePanelClick = (event: MouseEvent<HTMLDivElement>) => {
-		if ((event.target as HTMLElement).closest("a")) {
-			sidebarStore.actions.setMobileOpen(false);
-		}
-	};
+	if (!isOpen) {
+		return null;
+	}
 
 	return (
 		<div className="lg:hidden" data-mobile-layer="">

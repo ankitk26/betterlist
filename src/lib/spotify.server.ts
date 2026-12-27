@@ -32,7 +32,7 @@ const requestJson = <T>(
 	token: string,
 	endpoint: string,
 	options: SendOptions = {},
-): Effect.Effect<T, SpotifyError> =>
+): Effect.Effect<T | undefined, SpotifyError> =>
 	Effect.tryPromise({
 		try: async (signal) => {
 			const hasBody = options.body !== undefined;
@@ -41,7 +41,7 @@ const requestJson = <T>(
 				signal,
 				headers: {
 					Authorization: `Bearer ${token}`,
-					...(hasBody ? { "content-type": "application/json" } : {}),
+					...(hasBody ? { "content-type": "application/json" } : null),
 				},
 				body: hasBody ? JSON.stringify(options.body) : undefined,
 			});
@@ -58,7 +58,7 @@ const requestJson = <T>(
 				response.status === 204 ||
 				!contentType.includes("application/json")
 			) {
-				return undefined as T;
+				return undefined;
 			}
 
 			return (await response.json()) as T;
@@ -91,11 +91,14 @@ export const spotifyRequestOr = <T>(
 	fallback: T,
 ): Promise<T> =>
 	Effect.runPromise(
-		requestJson<T>(token, endpoint, {
-			method: options.method,
-			body: options.body,
-		}),
-	).catch((error) => {
+		Effect.map(
+			requestJson<T>(token, endpoint, {
+				method: options.method,
+				body: options.body,
+			}),
+			(result) => result ?? fallback,
+		),
+	).catch((error: unknown) => {
 		console.error("[spotify]", endpoint, error);
 		return fallback;
 	});
@@ -128,7 +131,7 @@ export const spotifySend = (
 				body: options.body,
 			}),
 		),
-	).catch((error) => {
+	).catch((error: unknown) => {
 		console.error("[spotify]", endpoint, error);
 		throw new Error(options.errorMessage ?? "Something went wrong");
 	});

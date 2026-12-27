@@ -26,8 +26,7 @@ export default function ArtistDiscography() {
 					let formattedSubtitle = "";
 					if (album.album_type) {
 						formattedSubtitle =
-							album.album_type[0].toUpperCase() +
-							album.album_type?.substring(1);
+							album.album_type[0].toUpperCase() + album.album_type?.slice(1);
 					}
 
 					const subtitle = `${formattedSubtitle} (${formattedReleaseDate})`;

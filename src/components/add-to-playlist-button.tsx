@@ -61,7 +61,9 @@ export default function AddToPlaylistButton() {
 		const hasPlaylists = selectedPlaylists.size > 0;
 		const hasLikedSongs = addToLikedSongs;
 
-		if (!hasPlaylists && !hasLikedSongs) return;
+		if (!hasPlaylists && !hasLikedSongs) {
+			return;
+		}
 
 		try {
 			const promises: Promise<unknown>[] = [];
@@ -141,8 +143,12 @@ export default function AddToPlaylistButton() {
 			parts.push(formatCount(selectionCount, "playlist"));
 		}
 
-		if (parts.length === 0) return "Add";
-		if (parts.length === 1) return `Add to ${parts[0]}`;
+		if (parts.length === 0) {
+			return "Add";
+		}
+		if (parts.length === 1) {
+			return `Add to ${parts[0]}`;
+		}
 		return `Add to ${parts.join(" and ")}`;
 	};
 

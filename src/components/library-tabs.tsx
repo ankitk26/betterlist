@@ -1,5 +1,6 @@
 import { useSelector } from "~/stores/react";
-import { type SidebarLibrary, sidebarStore } from "~/stores/sidebar-store";
+import { sidebarStore } from "~/stores/sidebar-store";
+import type { SidebarLibrary } from "~/stores/sidebar-store";
 import { Button } from "./ui/button";
 
 export default function LibraryTabs({ type }: { type: SidebarLibrary }) {
@@ -11,7 +12,7 @@ export default function LibraryTabs({ type }: { type: SidebarLibrary }) {
 			onClick={() => sidebarStore.actions.setLibrary(type)}
 			variant={type === library ? "secondary" : "outline"}
 		>
-			{type[0].toUpperCase().concat(type.substring(1))}
+			{type[0].toUpperCase().concat(type.slice(1))}
 		</Button>
 	);
 }

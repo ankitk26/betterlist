@@ -1,4 +1,5 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment } from "react";
+import type { ReactNode } from "react";
 import { Skeleton } from "./ui/skeleton";
 
 const GRID_CLASSES =

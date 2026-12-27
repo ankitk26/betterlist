@@ -10,21 +10,15 @@ import { getLikedSongs } from "~/server-fns/get-liked-songs";
 import { getLikedSongsCount } from "~/server-fns/get-liked-songs-count";
 import { getPlaylistById } from "~/server-fns/get-playlist-by-id";
 import { getPlaylistTracks } from "~/server-fns/get-playlist-tracks";
-import {
-	getSearchItems,
-	type SearchItemsParams,
-} from "~/server-fns/get-search-items";
+import { getSearchItems } from "~/server-fns/get-search-items";
+import type { SearchItemsParams } from "~/server-fns/get-search-items";
 import { getUserAlbums } from "~/server-fns/get-user-albums";
 import { getUserArtists } from "~/server-fns/get-user-artists";
 import { getUserPlaylists } from "~/server-fns/get-user-playlists";
-import {
-	getUserTopArtists,
-	type UserTopArtistsParams,
-} from "~/server-fns/get-user-top-artists";
-import {
-	getUserTopTracks,
-	type UserTopTracksParams,
-} from "~/server-fns/get-user-top-tracks";
+import { getUserTopArtists } from "~/server-fns/get-user-top-artists";
+import type { UserTopArtistsParams } from "~/server-fns/get-user-top-artists";
+import { getUserTopTracks } from "~/server-fns/get-user-top-tracks";
+import type { UserTopTracksParams } from "~/server-fns/get-user-top-tracks";
 
 export const authSessionQuery = queryOptions({
 	queryKey: ["auth", "session"],

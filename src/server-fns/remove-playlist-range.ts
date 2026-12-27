@@ -50,7 +50,9 @@ export const removePlaylistRange = createServerFn({ method: "POST" })
 			}
 
 			total = page.total;
-			if (page.items.length === 0) break;
+			if (page.items.length === 0) {
+				break;
+			}
 
 			for (const item of page.items) {
 				rows.push({

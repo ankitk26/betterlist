@@ -47,9 +47,7 @@ const refreshAccessToken = (refreshToken: string, userId: string) =>
 						"content-type": "application/x-www-form-urlencoded",
 						Authorization:
 							"Basic " +
-							Buffer.from(
-								`${env.SPOTIFY_CLIENT_ID}:${env.SPOTIFY_CLIENT_SECRET}`,
-							).toString("base64"),
+							btoa(`${env.SPOTIFY_CLIENT_ID}:${env.SPOTIFY_CLIENT_SECRET}`),
 					},
 					body: new URLSearchParams({
 						grant_type: "refresh_token",
@@ -63,11 +61,11 @@ const refreshAccessToken = (refreshToken: string, userId: string) =>
 					);
 				}
 
-				return (await response.json()) as {
+				return await response.json<{
 					access_token: string;
 					expires_in: number;
 					refresh_token?: string;
-				};
+				}>();
 			},
 			catch: (cause) => new TokenRefreshError({ cause }),
 		});
