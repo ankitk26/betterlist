@@ -22,7 +22,9 @@ export default function TracksTableTitleColumn({
 		<div
 			className={cn(
 				"flex w-full items-center",
-				showAlbum ? "col-span-6" : "col-span-10",
+				showAlbum
+					? "col-span-6 max-md:col-span-9"
+					: "col-span-10 max-md:col-span-9",
 			)}
 		>
 			<div className="flex w-full items-center gap-4">
@@ -44,7 +46,9 @@ export default function TracksTableTitleColumn({
 					))}
 
 				<div className="w-full truncate pr-3">
-					<span className="w-10/12 truncate text-sm">{track.name}</span>
+					<span className="w-10/12 truncate text-sm max-md:w-full">
+						{track.name}
+					</span>
 
 					{showSubtitle && (
 						<div className="flex w-full flex-wrap items-center gap-1 pr-3 text-xs text-muted-foreground">

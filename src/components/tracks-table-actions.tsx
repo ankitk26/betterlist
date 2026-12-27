@@ -21,7 +21,7 @@ export default function TracksTableActions(props: Props) {
 		!!props.playlistOwnerId && props.playlistOwnerId === session.user.accountId;
 
 	return (
-		<div className="flex items-center gap-4">
+		<div className="flex flex-wrap items-center gap-4 max-md:flex-nowrap max-md:gap-2 max-md:overflow-x-auto max-md:[&>*]:shrink-0">
 			<AddToPlaylistButton />
 
 			{props.playlistId && isOwner && (

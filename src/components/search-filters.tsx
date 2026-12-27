@@ -13,7 +13,7 @@ export default function SearchFilters() {
 	const { query } = useParams({ from: "/_protected/search/$query" });
 
 	return (
-		<div className="flex items-center gap-2 text-sm">
+		<div className="flex flex-wrap items-center gap-2 text-sm">
 			{searchFilterTags.map((tag) => {
 				const href = `/search/$query/${tag.link}`;
 				return (

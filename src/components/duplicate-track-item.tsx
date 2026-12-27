@@ -31,7 +31,7 @@ export default function DuplicateTrackItem({
 					{artistNames} — {track.album.name}
 				</div>
 			</div>
-			<div className="flex items-center gap-2">
+			<div className="flex flex-wrap items-center gap-2">
 				<span className="mr-2 text-xs text-muted-foreground">Keep:</span>
 				{positions.map((position) => {
 					const isSelected = selectedPositions.includes(position);

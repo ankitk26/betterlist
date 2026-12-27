@@ -38,14 +38,14 @@ function PureTracksTableRowCheckbox({
 			onClick={isSelected ? deselect : select}
 		>
 			<span
-				className={`text-sm text-muted-foreground transition-opacity duration-100 ease-out ${
+				className={`text-sm text-muted-foreground transition-opacity duration-100 ease-out max-md:opacity-0 ${
 					isSelected ? "opacity-0" : "group-hover:opacity-0"
 				}`}
 			>
 				{index + 1}
 			</span>
 			<div
-				className={`pointer-events-none absolute inset-0 flex items-center transition-opacity ${
+				className={`pointer-events-none absolute inset-0 flex items-center transition-opacity max-md:opacity-100 ${
 					isSelected ? "opacity-100" : "opacity-0 group-hover:opacity-100"
 				}`}
 			>

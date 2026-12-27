@@ -159,7 +159,7 @@ export default function AddToPlaylistButton() {
 					</Button>
 				}
 			/>
-			<DialogContent className="max-w-2xl min-w-xl">
+			<DialogContent className="max-w-2xl sm:min-w-xl">
 				<DialogTitle>Add selected tracks to other playlists</DialogTitle>
 				<div className="flex items-center gap-2">
 					<DialogDescription>

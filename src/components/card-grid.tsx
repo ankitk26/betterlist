@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { Skeleton } from "./ui/skeleton";
 
 const GRID_CLASSES =
-	"mt-4 grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] items-stretch gap-8";
+	"mt-4 grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] items-stretch gap-8 max-md:gap-4";
 
 type CardGridProps<T> = {
 	items: readonly T[] | undefined;

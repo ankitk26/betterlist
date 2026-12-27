@@ -169,4 +169,11 @@
 	button {
 		@apply cursor-pointer;
 	}
+
+	/* Lock page scroll while a mobile overlay layer (drawer / search) is
+	   mounted. Pure CSS via :has() — the attribute disappears with the
+	   element when the layer unmounts, so no JS cleanup is needed. */
+	html:has([data-mobile-layer]) {
+		overflow: hidden;
+	}
 }

@@ -33,7 +33,7 @@ export default function HeaderAvatar() {
 						) : (
 							<UserIcon className="p-1" />
 						)}
-						<span className="text-xs">{session.user.name}</span>
+						<span className="text-xs max-md:hidden">{session.user.name}</span>
 					</button>
 				}
 			/>

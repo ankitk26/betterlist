@@ -25,7 +25,7 @@ export default function TracksTableRow({
 	return (
 		<div
 			className={cn(
-				"group grid grid-cols-12 px-4 py-2 transition-colors",
+				"group grid grid-cols-12 px-4 py-2 transition-colors max-md:gap-1 max-md:px-2",
 				canSelect ? "hover:bg-muted/50" : "",
 			)}
 		>
@@ -43,7 +43,7 @@ export default function TracksTableRow({
 			/>
 
 			{showAlbum && (
-				<div className="col-span-4 flex w-10/12 items-center text-sm text-muted-foreground">
+				<div className="col-span-4 flex w-10/12 items-center text-sm text-muted-foreground max-md:hidden">
 					<Link
 						className="truncate hover:underline"
 						params={{ albumId: track.album.id }}
@@ -54,7 +54,7 @@ export default function TracksTableRow({
 				</div>
 			)}
 
-			<small className="col-span-1 flex items-center text-xs text-muted-foreground">
+			<small className="col-span-1 flex items-center text-xs text-muted-foreground max-md:col-span-2">
 				{formatMs(track.duration_ms)}
 			</small>
 		</div>
