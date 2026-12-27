@@ -22,8 +22,10 @@ jobs:
       - uses: actions/checkout@v6
       - uses: voidzero-dev/setup-vp@v1.23.2
         with:
-          node-version: "lts"
+          # Exact versions required by cache-toolchain (moving "lts" skips it).
+          node-version: "26.15.1"
           cache: true
+          cache-toolchain: true
           run-install: false
       - run: vp install --frozen-lockfile
       # Regenerate .void/ types (gitignored) so type checking sees them.
