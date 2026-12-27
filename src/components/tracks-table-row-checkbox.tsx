@@ -24,12 +24,9 @@ function PureTracksTableRowCheckbox({
 	const select = () => add(trackId);
 	const deselect = () => remove(trackId);
 
+	// Search results render rows without selection; no number cell at all.
 	if (!canSelect) {
-		return (
-			<div className="col-span-1 flex items-center">
-				<span className="text-sm text-muted-foreground">{index + 1}</span>
-			</div>
-		);
+		return null;
 	}
 
 	return (

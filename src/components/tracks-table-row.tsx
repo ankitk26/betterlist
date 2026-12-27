@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { formatMs } from "~/lib/format-ms";
 import { cn } from "~/lib/utils";
 import type { Track } from "~/types";
 import TracksTableRowCheckbox from "./tracks-table-row-checkbox";
@@ -36,6 +35,7 @@ export default function TracksTableRow({
 			/>
 
 			<TracksTableTitleColumn
+				canSelect={canSelect}
 				showAlbum={showAlbum}
 				showCover={showCover}
 				showSubtitle={showSubtitle}
@@ -53,10 +53,6 @@ export default function TracksTableRow({
 					</Link>
 				</div>
 			)}
-
-			<small className="col-span-1 flex items-center text-xs text-muted-foreground max-md:col-span-2">
-				{formatMs(track.duration_ms)}
-			</small>
 		</div>
 	);
 }

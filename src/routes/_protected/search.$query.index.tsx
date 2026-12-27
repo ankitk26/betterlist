@@ -53,6 +53,7 @@ function RouteComponent() {
 				<div>
 					<h1>Artists</h1>
 					<CardGrid
+						mobileColumns={2}
 						items={data.artists}
 						getItemKey={(artist) => artist.id}
 						renderItem={(artist) => (
@@ -76,6 +77,7 @@ function RouteComponent() {
 				<div>
 					<h1>Albums</h1>
 					<CardGrid
+						mobileColumns={2}
 						items={data.albums}
 						getItemKey={(album) => album.id}
 						renderItem={(album) => (
@@ -100,6 +102,7 @@ function RouteComponent() {
 				<div>
 					<h1>Playlists</h1>
 					<CardGrid
+						mobileColumns={2}
 						items={data.playlists.filter((playlist) => playlist !== null)}
 						getItemKey={(playlist) => playlist.id}
 						renderItem={(playlist) => (

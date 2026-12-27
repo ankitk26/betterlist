@@ -10,6 +10,8 @@ type Props = {
 	showAlbum?: boolean;
 	showCover?: boolean;
 	showSubtitle?: boolean;
+	/** Tables without selection have no `#` cell, so the title takes its span. */
+	canSelect?: boolean;
 };
 
 export default function TracksTableTitleColumn({
@@ -17,14 +19,19 @@ export default function TracksTableTitleColumn({
 	showAlbum,
 	showCover,
 	showSubtitle,
+	canSelect = true,
 }: Props) {
 	return (
 		<div
 			className={cn(
 				"flex w-full items-center",
 				showAlbum
-					? "col-span-6 max-md:col-span-9"
-					: "col-span-10 max-md:col-span-9",
+					? canSelect
+						? "col-span-7 max-md:col-span-11"
+						: "col-span-8 max-md:col-span-12"
+					: canSelect
+						? "col-span-11 max-md:col-span-11"
+						: "col-span-12",
 			)}
 		>
 			<div className="flex w-full items-center gap-4">

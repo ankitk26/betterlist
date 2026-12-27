@@ -26,6 +26,7 @@ function RouteComponent() {
 
 	return (
 		<CardGrid
+			mobileColumns={2}
 			isPending={isPending}
 			skeletonCount={10}
 			items={data?.artists}
