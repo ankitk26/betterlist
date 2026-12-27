@@ -19,8 +19,8 @@ jobs:
         with:
           node-version: "lts"
           cache: true
-          run-install:
-            args: ["--frozen-lockfile"]
+          run-install: false
+      - run: vp install --frozen-lockfile
       # Regenerate .void/ types (gitignored) so type checking sees them.
       - run: pnpm exec void prepare
       - name: Check formatting, lint and types

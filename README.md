@@ -1,151 +1,82 @@
 # betterlist
 
-betterlist is a Spotify playlist management app built with TanStack Start, deployed with Void.
+A Spotify playlist manager — clean up playlists, explore your library, and see your listening stats.
+
+Live at **https://betterlist.ankitk26.workers.dev** (or your deployed workers.dev URL)
 
 ## Features
 
-### Playlist Management
-
-- Create, rename, and edit playlists
-- Add, remove, and bulk delete tracks
-- Remove duplicate tracks
-
-### Library & Discovery
-
-- Browse saved albums, artists, and liked songs
-- Search across all content
-- View artist discographies and album details
-
-### Music Insights
-
-- Personal listening stats (short, medium, and long-term)
-- Recently played tracks and top artists
+- **Playlists** — create, rename, edit; add, remove, and bulk-delete tracks; remove duplicates
+- **Library** — browse saved albums, artists, and liked songs; search everything; view artist discographies
+- **Insights** — listening stats (short/medium/long-term), recently played, top artists
 
 ## Tech Stack
 
-**Frontend**
+| Layer    | Tools                                                                                |
+| -------- | ------------------------------------------------------------------------------------ |
+| Frontend | TanStack Start / Router / Query, React 19, Tailwind CSS v4, shadcn/ui, Zustand       |
+| Backend  | Better Auth (Spotify OAuth), Drizzle ORM, Cloudflare D1, Spotify Web API             |
+| Infra    | [Void](https://void.cloud) — build, database, and deploy (Cloudflare Workers target) |
 
-- [TanStack Start](https://tanstack.com/start), [Router](https://tanstack.com/router), [Query](https://tanstack.com/query)
-- [React](https://react.dev/), [Tailwind CSS v4](https://tailwindcss.com/), [Shadcn/ui](https://ui.shadcn.com/)
+## Getting Started
 
-**Backend**
+**Prerequisites:** Node.js LTS, [pnpm](https://pnpm.io/), a Cloudflare account, and a Spotify Developer app.
 
-- [Void](https://void.cloud) - Build, database, and deployment platform (Cloudflare target)
-- [Better Auth](https://www.better-auth.com/) - Authentication library
-- [Drizzle ORM](https://orm.drizzle.team/) via `void/db` - Database access
-- [Cloudflare D1](https://developers.cloudflare.com/d1/) - SQLite database
-- [Spotify Web API](https://developer.spotify.com/documentation/web-api) - Music data API
+```bash
+git clone https://github.com/ankitk26/betterlist.git
+cd betterlist
+pnpm install
+pnpm exec void connect --platform cloudflare
+```
 
-## Installation
+Create `.env` in the project root (names are declared in [env.ts](env.ts)):
 
-### Prerequisites
+```env
+BETTER_AUTH_SECRET=your_random_secret_key
+BETTER_AUTH_URL=<your_dev_url>
+SPOTIFY_CLIENT_ID=your_spotify_client_id
+SPOTIFY_CLIENT_SECRET=your_spotify_client_secret
+NGROK_AUTHTOKEN=your_ngrok_authtoken   # optional, for tunnel-based dev
+```
 
-- Node.js 18+
-- [pnpm](https://pnpm.io/)
-- Cloudflare account
-- Spotify Developer account
+Create the database schema and start the dev server:
 
-### Setup
+```bash
+pnpm exec void db push
+pnpm run dev
+```
 
-1. Clone the repository:
+Spotify OAuth needs an HTTPS callback, so local dev runs behind a tunnel:
 
-   ```bash
-   git clone https://github.com/yourusername/betterlist.git
-   cd betterlist
-   ```
+```bash
+ngrok http 3000
+```
 
-2. Install dependencies:
+Then in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard), add the redirect URI for your app:
 
-   ```bash
-   pnpm install
-   ```
+```
+https://<your_tunnel_url>/api/auth/callback/spotify
+```
 
-3. Connect your Cloudflare account:
-
-   ```bash
-   pnpm exec void connect --platform cloudflare
-   ```
-
-4. Create a `.env` file in the root directory:
-
-   ```env
-   # Better Auth (Required)
-   BETTER_AUTH_SECRET=your_random_secret_key
-   BETTER_AUTH_URL=<public_dev_url>
-
-   # Spotify OAuth (Required)
-   SPOTIFY_CLIENT_ID=your_spotify_client_id
-   SPOTIFY_CLIENT_SECRET=your_spotify_client_secret
-
-   # Dev tooling (optional)
-   NGROK_AUTHTOKEN=your_ngrok_authtoken
-   ```
-
-   Environment names are declared in `env.ts`; set production values with
-   `void secret put <NAME>`.
-
-5. Set up the database schema (local D1):
-
-   ```bash
-   pnpm exec void db push
-   ```
-
-6. Start ngrok tunnel (in a separate terminal):
-
-   ```bash
-   ngrok http 3000
-   ```
-
-7. Run the development server:
-
-   ```bash
-   pnpm run dev
-   ```
-
-8. Open your browser and navigate to your ngrok URL
+Production secrets are set with `pnpm exec void secret put <NAME>` — not committed to `.env`.
 
 ## Deployment
 
-Deploy to Cloudflare Workers:
+Deploys are automated: every push to `main` runs [void-deploy.yml](.github/workflows/void-deploy.yml), which checks formatting, lint, and types (`vp check`), then deploys to Cloudflare via Void. The workflow needs a scoped `CLOUDFLARE_API_TOKEN` repository secret (Workers Scripts + D1 edit, account-scoped).
 
-```bash
-pnpm run deploy
-```
-
-This builds the app and deploys it via Void using the configuration in
-`void.config.ts`. Schema changes follow the `void db` workflow:
-`void db generate`, review the generated migration in `db/migrations/`,
-commit it, then deploy — Void applies it to the remote database.
-
-### Setup ngrok Tunnel
-
-1. Install [ngrok](https://ngrok.com/download) and authenticate it
-2. In a new terminal, create a tunnel:
-   ```bash
-   ngrok http 3000
-   ```
-3. Copy the HTTPS URL (e.g., `https://abc123.ngrok-free.app`)
-
-### Configure Spotify App
-
-1. Go to [Spotify Developer Dashboard](https://developer.spotify.com/dashboard)
-2. Select your app and click **Edit Settings**
-3. Add the following Redirect URI:
-   ```
-   https://<YOUR_NGROK_URL>/api/auth/callback/spotify
-   ```
-4. Save the changes
+There is nothing to deploy manually. If a schema change is needed: `void db generate`, review the migration in `db/migrations/`, commit it, and push — CI applies it to the remote database on deploy.
 
 ## Scripts
 
-- `dev` - Start the development server
-- `build` - Build for production
-- `preview` - Preview the production build locally
-- `deploy` - Build and deploy via Void (`void deploy --platform cloudflare`)
-- `lint` - Lint with oxlint
-- `fmt` - Format code with oxfmt
-- `types` - Typecheck with tsc
+| Command            | Description                          |
+| ------------------ | ------------------------------------ |
+| `pnpm run dev`     | Start the development server         |
+| `pnpm run build`   | Build for production                 |
+| `pnpm run preview` | Preview the production build locally |
+| `pnpm run deploy`  | Deploy via Void (CI uses this path)  |
+| `pnpm run lint`    | Lint with `vp lint`                  |
+| `pnpm run fmt`     | Format with `vp fmt`                 |
 
 ## Support
 
-Issues: [GitHub Issues](https://github.com/yourusername/betterlist/issues)
+Open an issue on [GitHub Issues](https://github.com/ankitk26/betterlist/issues).
