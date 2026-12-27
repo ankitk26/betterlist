@@ -12,7 +12,7 @@ export function SidebarContent() {
 		<div className="mt-2 flex min-w-0 flex-1 flex-col overflow-hidden px-2 py-4">
 			<CreatePlaylistDialog />
 
-			<div className="my-6 grid grid-cols-3 items-center gap-2">
+			<div className="my-6 flex flex-wrap items-center gap-2">
 				<LibraryTabs type="playlists" />
 				<LibraryTabs type="albums" />
 				<LibraryTabs type="artists" />
@@ -31,7 +31,7 @@ export function SidebarContent() {
 
 export default function SideBar() {
 	return (
-		<aside className="col-span-2 hidden h-[calc(100dvh-5.5rem)] flex-col overflow-hidden border bg-card px-2 text-card-foreground md:flex">
+		<aside className="col-span-2 hidden h-[calc(100dvh-5.5rem)] flex-col overflow-hidden border bg-card px-2 text-card-foreground lg:flex">
 			<SidebarContent />
 		</aside>
 	);

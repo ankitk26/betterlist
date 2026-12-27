@@ -27,10 +27,10 @@ export default function TracksTableTitleColumn({
 				"flex w-full items-center",
 				showAlbum
 					? canSelect
-						? "col-span-7 max-md:col-span-11"
-						: "col-span-8 max-md:col-span-12"
+						? "col-span-7 max-lg:col-span-11"
+						: "col-span-8 max-lg:col-span-12"
 					: canSelect
-						? "col-span-11 max-md:col-span-11"
+						? "col-span-11 max-lg:col-span-11"
 						: "col-span-12",
 			)}
 		>
@@ -53,7 +53,7 @@ export default function TracksTableTitleColumn({
 					))}
 
 				<div className="w-full truncate pr-3">
-					<span className="w-10/12 truncate text-sm max-md:w-full">
+					<span className="w-10/12 truncate text-sm max-lg:w-full">
 						{track.name}
 					</span>
 

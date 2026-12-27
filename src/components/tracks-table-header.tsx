@@ -28,18 +28,18 @@ export default function TracksTableHeader({
 
 	return (
 		<>
-			<header className="grid grid-cols-12 gap-2 p-4 pb-1 text-muted-foreground max-md:gap-1 max-md:px-2">
+			<header className="grid grid-cols-12 gap-2 p-4 pb-1 text-muted-foreground max-lg:gap-1 max-lg:px-2">
 				{canSelect && (
 					<div className="group relative col-span-1 flex items-center text-left font-medium tracking-wider uppercase">
 						<span
-							className={`text-sm text-muted-foreground transition-opacity duration-100 ease-out max-md:opacity-0 ${
+							className={`text-sm text-muted-foreground transition-opacity duration-100 ease-out max-lg:opacity-0 ${
 								areTracksSelected ? "opacity-0" : "group-hover:opacity-0"
 							}`}
 						>
 							#
 						</span>
 						<div
-							className={`absolute inset-0 flex items-center transition-opacity max-md:opacity-100 ${
+							className={`absolute inset-0 flex items-center transition-opacity max-lg:opacity-100 ${
 								areTracksSelected
 									? "opacity-100"
 									: "opacity-0 group-hover:opacity-100"
@@ -64,10 +64,10 @@ export default function TracksTableHeader({
 						"text-left text-sm font-medium",
 						showAlbum
 							? canSelect
-								? "col-span-7 max-md:col-span-11"
-								: "col-span-8 max-md:col-span-12"
+								? "col-span-7 max-lg:col-span-11"
+								: "col-span-8 max-lg:col-span-12"
 							: canSelect
-								? "col-span-11 max-md:col-span-11"
+								? "col-span-11 max-lg:col-span-11"
 								: "col-span-12",
 					)}
 				>
@@ -75,7 +75,7 @@ export default function TracksTableHeader({
 				</div>
 
 				{showAlbum && (
-					<div className="col-span-4 text-left text-sm font-medium max-md:hidden">
+					<div className="col-span-4 text-left text-sm font-medium max-lg:hidden">
 						Album
 					</div>
 				)}

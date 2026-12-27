@@ -22,7 +22,7 @@ function RouteComponent() {
 	return (
 		<section className="flex w-full flex-col items-stretch">
 			<h1 className="mb-5 text-xl font-medium">Your Stats</h1>
-			<div className="grid gap-4 md:grid-cols-3">
+			<div className="grid gap-4 lg:grid-cols-3">
 				<Suspense
 					fallback={
 						<>

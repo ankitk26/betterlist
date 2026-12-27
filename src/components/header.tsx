@@ -9,6 +9,7 @@ import {
 	useNavigate,
 	useRouter,
 } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { sidebarStore } from "~/stores/sidebar-store";
 import HeaderAvatar from "./header-avatar";
 import SearchInput from "./search-input";
@@ -18,13 +19,20 @@ export default function Header() {
 	const canGoBack = useCanGoBack();
 	const router = useRouter();
 	const navigate = useNavigate();
+	// canGoBack differs between server and client, so the button only renders
+	// after hydration — otherwise React re-renders the whole tree on mount.
+	const [isHydrated, setIsHydrated] = useState(false);
+	useEffect(() => {
+		setIsHydrated(true);
+	}, []);
+	const showBack = isHydrated && canGoBack;
 
 	return (
-		<header className="sticky top-0 z-50 mx-4 flex items-center justify-between p-2 max-md:mx-2 max-md:px-1">
+		<header className="sticky top-0 z-50 mx-4 flex items-center justify-between p-2 max-lg:mx-2 max-lg:px-1">
 			<div className="flex min-w-0 items-center gap-2">
 				<Button
 					aria-label="Open library"
-					className="md:hidden"
+					className="lg:hidden"
 					onClick={() => sidebarStore.actions.setMobileOpen(true)}
 					size="icon-sm"
 					variant="ghost"
@@ -33,14 +41,14 @@ export default function Header() {
 				</Button>
 
 				<Link to="/">
-					<h1 className="max-md:text-lg">betterlist</h1>
+					<h1 className="max-lg:text-lg">betterlist</h1>
 				</Link>
 			</div>
 
 			{/* Desktop: inline search next to the wordmark. Mobile: hidden,
 			    search lives behind the icon button on the right instead. */}
-			<div className="flex w-1/2 items-center gap-2 max-md:hidden">
-				{canGoBack && (
+			<div className="flex w-1/2 items-center gap-2 max-lg:hidden">
+				{showBack && (
 					<Button
 						variant="secondary"
 						size="sm"
@@ -55,10 +63,10 @@ export default function Header() {
 				<SearchInput />
 			</div>
 
-			<div className="flex items-center gap-3 max-md:gap-1">
+			<div className="flex items-center gap-3 max-lg:gap-1">
 				<Button
 					aria-label="Search"
-					className="md:hidden"
+					className="lg:hidden"
 					onClick={() => navigate({ to: "/search" })}
 					size="icon-sm"
 					variant="ghost"

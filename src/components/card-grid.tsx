@@ -2,12 +2,12 @@ import { Fragment, type ReactNode } from "react";
 import { Skeleton } from "./ui/skeleton";
 
 const GRID_CLASSES =
-	"mt-4 grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] items-stretch gap-8 max-md:gap-4";
+	"mt-4 grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] items-stretch gap-8 max-lg:gap-4";
 
 /** Static class map so Tailwind can see the variants at build time. */
 const MOBILE_COLUMN_CLASSES = {
-	2: "max-md:grid-cols-2",
-	3: "max-md:grid-cols-3",
+	2: "max-lg:grid-cols-2",
+	3: "max-lg:grid-cols-3",
 } as const;
 
 type CardGridProps<T> = {

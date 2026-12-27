@@ -31,7 +31,7 @@ export default function ArtistHero() {
 			imageAlt={artist?.name}
 			imageUrl={artist?.images[0]?.url}
 			meta={
-				<div className="flex flex-wrap items-center gap-5 text-sm max-md:gap-2">
+				<div className="flex flex-wrap items-center gap-5 text-sm max-lg:gap-2">
 					{artist?.genres?.map((genre: string) => (
 						<Badge key={genre}>{genre}</Badge>
 					))}

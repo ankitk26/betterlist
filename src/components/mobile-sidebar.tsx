@@ -24,7 +24,7 @@ export default function MobileSidebar() {
 	};
 
 	return (
-		<div className="md:hidden" data-mobile-layer="">
+		<div className="lg:hidden" data-mobile-layer="">
 			<div
 				aria-hidden
 				className="fixed inset-0 z-50 animate-in bg-black/50 duration-200 fade-in-0"

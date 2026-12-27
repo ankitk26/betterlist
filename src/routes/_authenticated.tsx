@@ -37,17 +37,17 @@ function RouteComponent() {
 	return (
 		<div className="flex h-full flex-col">
 			<Header />
-			<div className="mb-2 grid flex-1 grid-cols-10 gap-4 overflow-hidden p-4 pt-0 max-md:grid-cols-1 max-md:gap-2 max-md:px-2 max-md:pb-2">
+			<div className="mb-2 grid flex-1 grid-cols-10 gap-4 overflow-hidden p-4 pt-0 max-lg:grid-cols-1 max-lg:gap-2 max-lg:px-2 max-lg:pb-2">
 				<Sidebar />
 				<div
-					className="col-span-8 flex flex-col border bg-card text-card-foreground max-md:col-span-full max-md:border-0 max-md:bg-transparent"
+					className="col-span-8 flex flex-col border bg-card text-card-foreground max-lg:col-span-full max-lg:border-0 max-lg:bg-transparent"
 					data-main-content
 				>
 					<ScrollArea
-						className="h-[calc(100dvh-6rem)] max-md:h-[calc(100dvh-5rem)]"
+						className="h-[calc(100dvh-6rem)] max-lg:h-[calc(100dvh-5rem)]"
 						viewportClassName="focus-visible:ring-0 focus-visible:outline-none"
 					>
-						<main className="mx-8 my-8 max-md:mx-2 max-md:my-4">
+						<main className="mx-8 my-8 max-lg:mx-2 max-lg:my-4">
 							<Outlet />
 						</main>
 					</ScrollArea>

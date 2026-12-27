@@ -33,25 +33,25 @@ export function MediaHeader({
 	meta,
 }: MediaHeaderProps) {
 	return (
-		<div className="flex items-end gap-6 max-md:flex-col max-md:items-stretch max-md:gap-5">
+		<div className="flex items-end gap-6 max-lg:flex-col max-lg:items-stretch max-lg:gap-5">
 			{imageUrl ? (
 				<Image
 					alt={imageAlt ?? title}
-					className="h-64 w-64 object-cover shadow-xl ring-1 ring-border max-md:mx-auto max-md:h-auto max-md:w-[min(75%,20rem)] max-md:shadow-none max-md:ring-0"
+					className="h-64 w-64 object-cover shadow-xl ring-1 ring-border max-lg:mx-auto max-lg:h-auto max-lg:w-[min(75%,20rem)] max-lg:shadow-none max-lg:ring-0"
 					height={256}
 					src={imageUrl}
 					width={256}
 				/>
 			) : (
-				<div className="flex h-64 w-64 items-center justify-center bg-muted max-md:mx-auto max-md:aspect-square max-md:h-auto max-md:w-[min(75%,20rem)] max-md:[&>svg]:size-24">
+				<div className="flex h-64 w-64 items-center justify-center bg-muted max-lg:mx-auto max-lg:aspect-square max-lg:h-auto max-lg:w-[min(75%,20rem)] max-lg:[&>svg]:size-24">
 					{fallbackIcon}
 				</div>
 			)}
-			<div className="flex min-w-0 flex-col gap-3 max-md:w-full">
+			<div className="flex min-w-0 flex-col gap-3 max-lg:w-full">
 				{eyebrow && (
 					<h5 className="text-xs text-muted-foreground uppercase">{eyebrow}</h5>
 				)}
-				<h2 className="text-5xl font-medium max-md:text-3xl">{title}</h2>
+				<h2 className="text-5xl font-medium max-lg:text-3xl">{title}</h2>
 				{description}
 				{meta}
 			</div>
@@ -69,8 +69,8 @@ export function MediaHeaderSkeleton({
 	lineWidths = ["w-32", "w-3/4", "w-32", "w-32", "w-32"],
 }: MediaHeaderSkeletonProps) {
 	return (
-		<div className="flex items-end gap-6 max-md:flex-col max-md:items-stretch max-md:gap-5">
-			<Skeleton className="aspect-square w-64 max-md:mx-auto max-md:w-[min(75%,20rem)]" />
+		<div className="flex items-end gap-6 max-lg:flex-col max-lg:items-stretch max-lg:gap-5">
+			<Skeleton className="aspect-square w-64 max-lg:mx-auto max-lg:w-[min(75%,20rem)]" />
 			<div className="flex-1 space-y-4">
 				{lineWidths.map((width, index) => (
 					<Skeleton
