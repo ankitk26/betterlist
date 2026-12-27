@@ -22,10 +22,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: voidzero-dev/setup-vp@v1.23.2
         with:
-          # Use the runner's preinstalled Node.js; skips the vp Node download.
-          node-manager: false
-          package-manager: |
-            pnpm: true
+          node-version: "lts"
           cache: true
           run-install: false
       - run: vp install --frozen-lockfile
