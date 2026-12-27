@@ -1,4 +1,4 @@
-import { SpinnerIcon, PlusIcon } from "@phosphor-icons/react/dist/ssr";
+import { PlusIcon } from "@phosphor-icons/react/dist/ssr";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type React from "react";
 import { useState } from "react";
@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { userPlaylistsQuery } from "~/queries";
 import { createPlaylist } from "~/server-fns/create-playlist";
 import type { Playlist } from "~/types";
+import PendingButton from "./pending-button";
 import { Button } from "./ui/button";
 import {
 	Dialog,
@@ -94,18 +95,13 @@ export default function CreatePlaylistDialog() {
 								</Button>
 							}
 						/>
-						<Button
-							disabled={
-								!playlistName.trim() || createPlaylistMutation.isPending
-							}
+						<PendingButton
+							disabled={!playlistName.trim()}
+							isPending={createPlaylistMutation.isPending}
 							type="submit"
 						>
-							{createPlaylistMutation.isPending ? (
-								<SpinnerIcon className="size-4 animate-spin" />
-							) : (
-								"Create Playlist"
-							)}
-						</Button>
+							Create Playlist
+						</PendingButton>
 					</DialogFooter>
 				</form>
 			</DialogContent>

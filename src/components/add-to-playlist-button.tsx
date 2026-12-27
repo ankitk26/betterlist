@@ -2,12 +2,12 @@ import { SpinnerIcon } from "@phosphor-icons/react/dist/ssr";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
+import { formatCount } from "~/lib/pluralize";
 import {
-	likedSongsCountQuery,
-	likedSongsInfiniteQuery,
-	playlistByIdQuery,
-	userPlaylistsQuery,
-} from "~/queries";
+	invalidateLikedSongs,
+	invalidatePlaylistData,
+} from "~/lib/query-invalidation";
+import { userPlaylistsQuery } from "~/queries";
 import { addTracksToPlaylist } from "~/server-fns/add-tracks-to-playlist";
 import { updateLikedTracks } from "~/server-fns/update-liked-tracks";
 import { LIKED_SONGS_PLAYLIST_COVER_IMAGE } from "~/static/constants";
@@ -17,6 +17,7 @@ import {
 } from "~/stores/playlist-editor-store";
 import { useSelector } from "~/stores/react";
 import { AddToPlaylistItem } from "./add-to-playlist-item";
+import PendingButton from "./pending-button";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { Checkbox } from "./ui/checkbox";
@@ -92,22 +93,12 @@ export default function AddToPlaylistButton() {
 			// Success - invalidate queries
 			if (hasPlaylists) {
 				for (const playlistId of selectedPlaylists) {
-					void queryClient.invalidateQueries({
-						queryKey: playlistByIdQuery(playlistId).queryKey,
-					});
+					invalidatePlaylistData(queryClient, playlistId);
 				}
-				void queryClient.invalidateQueries({
-					queryKey: userPlaylistsQuery.queryKey,
-				});
 			}
 
 			if (hasLikedSongs) {
-				void queryClient.invalidateQueries({
-					queryKey: likedSongsCountQuery.queryKey,
-				});
-				void queryClient.invalidateQueries({
-					queryKey: likedSongsInfiniteQuery.queryKey,
-				});
+				invalidateLikedSongs(queryClient);
 			}
 
 			// Clear all state
@@ -142,23 +133,12 @@ export default function AddToPlaylistButton() {
 		updateLikedTracksMutation.isPending;
 
 	const getButtonText = () => {
-		if (isAnyMutationPending) {
-			return (
-				<>
-					<SpinnerIcon className="animate-spin" />
-					Adding...
-				</>
-			);
-		}
-
 		const parts: string[] = [];
 		if (addToLikedSongs) {
 			parts.push("Liked Songs");
 		}
 		if (selectionCount > 0) {
-			parts.push(
-				`${selectionCount} playlist${selectionCount !== 1 ? "s" : ""}`,
-			);
+			parts.push(formatCount(selectionCount, "playlist"));
 		}
 
 		if (parts.length === 0) return "Add";
@@ -248,12 +228,13 @@ export default function AddToPlaylistButton() {
 
 				<DialogFooter>
 					<DialogClose render={<Button variant="outline">Cancel</Button>} />
-					<Button
+					<PendingButton
 						onClick={handleTracksAddition}
-						disabled={!hasSelection || isAnyMutationPending}
+						disabled={!hasSelection}
+						isPending={isAnyMutationPending}
 					>
 						{getButtonText()}
-					</Button>
+					</PendingButton>
 				</DialogFooter>
 			</DialogContent>
 		</Dialog>

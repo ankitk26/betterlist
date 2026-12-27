@@ -23,7 +23,7 @@ export default function CardItemContent({ item }: Props) {
 					width={160}
 				/>
 			) : (
-				<div className="flex aspect-square size-40 items-center justify-center bg-card">
+				<div className="flex aspect-square w-full items-center justify-center bg-card">
 					<MusicNoteIcon className="size-20 text-muted-foreground" />
 				</div>
 			)}

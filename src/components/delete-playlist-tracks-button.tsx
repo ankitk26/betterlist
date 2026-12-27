@@ -2,12 +2,12 @@ import { SpinnerIcon } from "@phosphor-icons/react/dist/ssr";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
+import { pluralNoun } from "~/lib/pluralize";
 import {
-	likedSongsCountQuery,
-	likedSongsInfiniteQuery,
-	playlistByIdQuery,
-	userPlaylistsQuery,
-} from "~/queries";
+	invalidateLikedSongs,
+	invalidatePlaylistData,
+} from "~/lib/query-invalidation";
+import { cn } from "~/lib/utils";
 import { deleteTracksFromPlaylist } from "~/server-fns/delete-tracks-from-playlist";
 import { updateLikedTracks } from "~/server-fns/update-liked-tracks";
 import { LIKED_SONGS_PLAYLIST_ID } from "~/static/constants";
@@ -50,12 +50,7 @@ export default function DeletePlaylistTracksButton({
 		mutationFn: deleteTracksFromPlaylist,
 		onSuccess: () => {
 			toast("Deleting tracks");
-			void queryClient.invalidateQueries({
-				queryKey: playlistByIdQuery(playlistId).queryKey,
-			});
-			void queryClient.invalidateQueries({
-				queryKey: userPlaylistsQuery.queryKey,
-			});
+			invalidatePlaylistData(queryClient, playlistId);
 			clearAll();
 			setIsOpen(false);
 			toast.success("Tracks deleted");
@@ -70,12 +65,7 @@ export default function DeletePlaylistTracksButton({
 		mutationFn: updateLikedTracks,
 		onSuccess: () => {
 			toast("Deleting tracks");
-			void queryClient.invalidateQueries({
-				queryKey: likedSongsCountQuery.queryKey,
-			});
-			void queryClient.invalidateQueries({
-				queryKey: likedSongsInfiniteQuery.queryKey,
-			});
+			invalidateLikedSongs(queryClient);
 			clearAll();
 			setIsOpen(false);
 			toast.success("Tracks deleted");
@@ -85,6 +75,9 @@ export default function DeletePlaylistTracksButton({
 			console.error("Error deleting tracks:", error);
 		},
 	});
+
+	const isRemoving =
+		deleteTracksMutation.isPending || updateLikedTracksMutation.isPending;
 
 	const handleDeleteTracks = () => {
 		const selectedTrackIds = [...playlistEditorStore.get().selectedTrackIds];
@@ -117,8 +110,8 @@ export default function DeletePlaylistTracksButton({
 				<AlertDialogHeader>
 					<AlertDialogTitle>Remove tracks from playlist</AlertDialogTitle>
 					<AlertDialogDescription>
-						Are you sure you want to remove {selectedCount} track
-						{selectedCount !== 1 ? "s" : ""} from this playlist? This action
+						Are you sure you want to remove {selectedCount}{" "}
+						{pluralNoun(selectedCount, "track")} from this playlist? This action
 						cannot be undone.
 					</AlertDialogDescription>
 				</AlertDialogHeader>
@@ -132,6 +125,7 @@ export default function DeletePlaylistTracksButton({
 						Cancel
 					</AlertDialogCancel>
 					<AlertDialogAction
+						className="relative"
 						disabled={
 							deleteTracksMutation.isPending ||
 							updateLikedTracksMutation.isPending
@@ -139,14 +133,16 @@ export default function DeletePlaylistTracksButton({
 						onClick={handleDeleteTracks}
 						variant="destructive"
 					>
-						{deleteTracksMutation.isPending ||
-						updateLikedTracksMutation.isPending ? (
-							<>
-								<SpinnerIcon className="animate-spin" />
-								Removing...
-							</>
-						) : (
-							"Remove tracks"
+						<span
+							className={cn(
+								"flex items-center gap-[inherit]",
+								isRemoving && "invisible",
+							)}
+						>
+							Remove tracks
+						</span>
+						{isRemoving && (
+							<SpinnerIcon className="absolute top-1/2 left-1/2 size-4 -translate-x-1/2 -translate-y-1/2 animate-spin" />
 						)}
 					</AlertDialogAction>
 				</AlertDialogFooter>

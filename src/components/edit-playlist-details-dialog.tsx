@@ -1,9 +1,10 @@
-import { SpinnerIcon } from "@phosphor-icons/react/dist/ssr";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
+import { invalidatePlaylistData } from "~/lib/query-invalidation";
 import { updatePlaylistDetails } from "~/server-fns/update-playlist-details";
 import type { Playlist } from "~/types";
+import PendingButton from "./pending-button";
 import { Button } from "./ui/button";
 import {
 	Dialog,
@@ -83,10 +84,7 @@ export default function EditPlaylistDetailsDialog({
 		},
 		onError: () => {
 			toast.error("Something went wrong");
-			void queryClient.invalidateQueries({ queryKey: ["user_playlists"] });
-			void queryClient.invalidateQueries({
-				queryKey: ["playlist", playlistId],
-			});
+			invalidatePlaylistData(queryClient, playlistId);
 		},
 	});
 
@@ -151,17 +149,14 @@ export default function EditPlaylistDetailsDialog({
 						>
 							Cancel
 						</Button>
-						<Button
+						<PendingButton
 							className="px-6"
-							disabled={!canSave || saveMutation.isPending}
+							disabled={!canSave}
+							isPending={saveMutation.isPending}
 							type="submit"
 						>
-							{saveMutation.isPending ? (
-								<SpinnerIcon className="size-4 animate-spin" />
-							) : (
-								"Save Changes"
-							)}
-						</Button>
+							Save Changes
+						</PendingButton>
 					</div>
 				</form>
 			</DialogContent>

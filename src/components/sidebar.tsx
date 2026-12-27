@@ -1,7 +1,6 @@
 import CreatePlaylistDialog from "./create-playlist-dialog";
 import LibraryBadge from "./library-badge";
-import SidebarLibraryList from "./sidebar-library-list";
-import SidebarPlaylists from "./sidebar-playlists";
+import SidebarLibrary from "./sidebar-library";
 import { ScrollArea } from "./ui/scroll-area";
 
 export default function SideBar() {
@@ -19,9 +18,7 @@ export default function SideBar() {
 				<div className="min-w-0 flex-1 overflow-hidden">
 					<ScrollArea className="h-[calc(100dvh-15rem)] w-full pr-3 [&>div]:overflow-x-hidden!">
 						<div className="w-full space-y-2 pr-1">
-							<SidebarPlaylists />
-							<SidebarLibraryList type="albums" />
-							<SidebarLibraryList type="artists" />
+							<SidebarLibrary />
 						</div>
 					</ScrollArea>
 				</div>

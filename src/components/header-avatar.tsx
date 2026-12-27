@@ -17,11 +17,6 @@ export default function HeaderAvatar() {
 	const { session } = useRouteContext({ from: "/_protected" });
 	const navigate = useNavigate();
 
-	const handleSignOut = async () => {
-		void navigate({ to: "/login" });
-		await authClient.signOut();
-	};
-
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger
@@ -58,7 +53,7 @@ export default function HeaderAvatar() {
 					<DropdownMenuItem
 						className="flex cursor-pointer items-center gap-2 text-xs text-muted-foreground"
 						onClick={async () => {
-							await handleSignOut();
+							await authClient.signOut();
 							await navigate({ to: "/login" });
 						}}
 					>

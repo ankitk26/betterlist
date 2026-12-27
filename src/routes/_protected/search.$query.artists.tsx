@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
+import CardGrid from "~/components/card-grid";
 import CardItem from "~/components/card-item";
-import SquareSkeletons from "~/components/square-skeleton";
 import { searchItemsQuery } from "~/queries";
 
 export const Route = createFileRoute("/_protected/search/$query/artists")({
@@ -20,21 +20,17 @@ function RouteComponent() {
 		searchItemsQuery({ query, type: "artist", limit: 50 }),
 	);
 
-	if (isPending) {
-		return <SquareSkeletons count={10} />;
-	}
-
 	if (isError) {
 		return <p>{error.message}</p>;
 	}
 
-	if (!data) {
-		return null;
-	}
-
 	return (
-		<div className="mt-4 grid grid-cols-5 items-stretch gap-8">
-			{data.artists.map((artist) => (
+		<CardGrid
+			isPending={isPending}
+			skeletonCount={10}
+			items={data?.artists}
+			getItemKey={(artist) => artist.id}
+			renderItem={(artist) => (
 				<CardItem
 					item={{
 						id: artist.id,
@@ -45,9 +41,8 @@ function RouteComponent() {
 						title: artist.name,
 						type: "artists",
 					}}
-					key={`search_results_artist_${query}_${artist.id}`}
 				/>
-			))}
-		</div>
+			)}
+		/>
 	);
 }

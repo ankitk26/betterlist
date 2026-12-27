@@ -1,9 +1,11 @@
-import { SpinnerIcon } from "@phosphor-icons/react/dist/ssr";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type React from "react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { pluralNoun } from "~/lib/pluralize";
+import { invalidatePlaylistData } from "~/lib/query-invalidation";
 import { removePlaylistRange } from "~/server-fns/remove-playlist-range";
+import PendingButton from "./pending-button";
 import { Button } from "./ui/button";
 import {
 	Dialog,
@@ -43,13 +45,10 @@ export default function RemovePlaylistRangeDialog({
 	const removeRangeMutation = useMutation({
 		mutationFn: removePlaylistRange,
 		onSuccess: ({ removed }) => {
-			void queryClient.invalidateQueries({
-				queryKey: ["playlist", playlistId],
-			});
-			void queryClient.invalidateQueries({ queryKey: ["user_playlists"] });
+			invalidatePlaylistData(queryClient, playlistId);
 
 			setIsOpen(false);
-			toast.success(`Removed ${removed} ${removed === 1 ? "track" : "tracks"}`);
+			toast.success(`Removed ${removed} ${pluralNoun(removed, "track")}`);
 		},
 		onError: (error) => {
 			toast.error("Couldn't remove those rows", {
@@ -131,18 +130,15 @@ export default function RemovePlaylistRangeDialog({
 						>
 							Cancel
 						</Button>
-						<Button
+						<PendingButton
 							className="px-6"
-							disabled={!isValid || removeRangeMutation.isPending}
+							disabled={!isValid}
+							isPending={removeRangeMutation.isPending}
 							type="submit"
 							variant="destructive"
 						>
-							{removeRangeMutation.isPending ? (
-								<SpinnerIcon className="size-4 animate-spin" />
-							) : (
-								"Remove tracks"
-							)}
-						</Button>
+							Remove tracks
+						</PendingButton>
 					</div>
 				</form>
 			</DialogContent>

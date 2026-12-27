@@ -1,7 +1,8 @@
 import { DotIcon, VinylRecordIcon } from "@phosphor-icons/react/dist/ssr";
 import { Link } from "@tanstack/react-router";
-import { Image } from "@unpic/react";
+import { formatCount } from "~/lib/pluralize";
 import type { getAlbumById } from "~/server-fns/get-album-by-id";
+import { MediaHeader } from "./media-header";
 
 type Props = {
 	album: NonNullable<Awaited<ReturnType<typeof getAlbumById>>>;
@@ -9,26 +10,14 @@ type Props = {
 
 export default function AlbumHeader({ album }: Props) {
 	return (
-		<div className="flex items-end gap-6">
-			{album.images && album.images.length > 0 ? (
-				<Image
-					alt={album.name}
-					className="h-64 w-64 object-cover shadow-xl ring-1 ring-border"
-					height={256}
-					src={album.images[0].url ?? ""}
-					width={256}
-				/>
-			) : (
-				<div className="flex h-64 w-64 items-center justify-center bg-muted">
-					<VinylRecordIcon className="size-32 text-muted-foreground" />
-				</div>
-			)}
-			<div className="flex flex-col gap-3">
-				<h5 className="text-xs text-muted-foreground uppercase">
-					{album.album_type}
-				</h5>
-				<h2 className="text-5xl font-medium">{album.name}</h2>
-
+		<MediaHeader
+			eyebrow={album.album_type}
+			fallbackIcon={
+				<VinylRecordIcon className="size-32 text-muted-foreground" />
+			}
+			imageAlt={album.name}
+			imageUrl={album.images?.[0]?.url}
+			meta={
 				<div className="flex items-center text-sm">
 					<Link
 						className="text-muted-foreground hover:underline"
@@ -45,12 +34,13 @@ export default function AlbumHeader({ album }: Props) {
 						<>
 							<DotIcon className="text-muted-foreground" />
 							<span className="text-muted-foreground">
-								{album.tracks.total} songs
+								{formatCount(album.tracks.total, "song")}
 							</span>
 						</>
 					)}
 				</div>
-			</div>
-		</div>
+			}
+			title={album.name}
+		/>
 	);
 }

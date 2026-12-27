@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Image } from "@unpic/react";
+import { formatCount } from "~/lib/pluralize";
 import { likedSongsCountQuery } from "~/queries";
 import { LIKED_SONGS_PLAYLIST_COVER_IMAGE } from "~/static/constants";
 import { useSelector } from "~/stores/react";
@@ -37,7 +38,7 @@ export default function SidebarLikedSongs() {
 					{isPending ? (
 						<Skeleton className="h-3 w-1/2" />
 					) : (
-						`${data?.count} songs`
+						formatCount(data?.count ?? 0, "song")
 					)}
 				</span>
 			</div>

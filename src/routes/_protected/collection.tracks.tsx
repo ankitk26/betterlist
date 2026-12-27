@@ -1,14 +1,14 @@
 import { DotIcon } from "@phosphor-icons/react/dist/ssr";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { createFileRoute, useRouteContext } from "@tanstack/react-router";
-import { Image } from "@unpic/react";
 import { useMemo } from "react";
 import AddToPlaylistButton from "~/components/add-to-playlist-button";
 import DeletePlaylistTracksButton from "~/components/delete-playlist-tracks-button";
+import { MediaHeader } from "~/components/media-header";
+import SquareCoverPageSkeleton from "~/components/square-cover-page-skeleton";
 import TracksTable from "~/components/tracks-table";
-import TracksTableSkeleton from "~/components/tracks-table-skeleton";
 import { Button } from "~/components/ui/button";
-import { Skeleton } from "~/components/ui/skeleton";
+import { formatCount } from "~/lib/pluralize";
 import { likedSongsInfiniteQuery } from "~/queries";
 import { LIKED_SONGS_PLAYLIST_ID } from "~/static/constants";
 
@@ -38,52 +38,30 @@ function RouteComponent() {
 	const totalTracks = tracksData?.pages[0]?.total ?? 0;
 
 	if (isTracksPending) {
-		return (
-			<section className="space-y-20">
-				<div className="flex items-end gap-4">
-					<Skeleton className="aspect-square w-64" />
-					<div className="flex-1 space-y-4">
-						<Skeleton className="h-6 w-32" />
-						<Skeleton className="h-6 w-3/4" />
-						<div className="flex items-center gap-4">
-							<Skeleton className="h-6 w-32" />
-							<Skeleton className="h-6 w-32" />
-							<Skeleton className="h-6 w-32" />
-						</div>
-					</div>
-				</div>
-				<TracksTableSkeleton />
-			</section>
-		);
+		return <SquareCoverPageSkeleton />;
 	}
 
 	return (
 		<section className="space-y-8">
-			<div className="flex items-end gap-6">
-				<Image
-					alt="Liked Songs"
-					className="h-64 w-64 object-cover shadow-xl ring-1 ring-border"
-					height={256}
-					src="https://t.scdn.co/images/3099b3803ad9496896c43f22fe9be8c4.png"
-					width={256}
-				/>
-				<div className="flex flex-col gap-3">
-					<h5 className="text-xs text-muted-foreground uppercase">Playlist</h5>
-					<h2 className="text-5xl font-medium">Liked Songs</h2>
-
+			<MediaHeader
+				eyebrow="Playlist"
+				imageAlt="Liked Songs"
+				imageUrl="https://t.scdn.co/images/3099b3803ad9496896c43f22fe9be8c4.png"
+				meta={
 					<div className="flex items-center text-sm">
 						<span className="text-muted-foreground">{session.user.name}</span>
 						{totalTracks > 0 && (
 							<>
 								<DotIcon className="text-muted-foreground" />
 								<span className="text-muted-foreground">
-									{totalTracks.toLocaleString()} songs
+									{formatCount(totalTracks, "song")}
 								</span>
 							</>
 						)}
 					</div>
-				</div>
-			</div>
+				}
+				title="Liked Songs"
+			/>
 
 			<div className="flex items-center gap-4">
 				<AddToPlaylistButton />

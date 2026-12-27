@@ -1,27 +1,22 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "@tanstack/react-router";
 import { artistDiscographyQuery } from "~/queries";
+import CardGrid from "./card-grid";
 import CardItem from "./card-item";
-import SquareSkeletons from "./square-skeleton";
 
 export default function ArtistDiscography() {
 	const { artistId } = useParams({ from: "/_protected/artists/$artistId" });
 	const { data, isPending } = useQuery(artistDiscographyQuery(artistId));
 
-	if (isPending) {
-		return <SquareSkeletons />;
-	}
-
-	if (data && data.length === 0) {
-		return null;
-	}
-
 	return (
 		<div>
 			<h4>Discography</h4>
-			<div className="mt-4 grid grid-cols-5 items-stretch gap-8">
-				{data?.map((album) => {
-					const formatteReleaseDate = new Date(
+			<CardGrid
+				isPending={isPending}
+				items={data}
+				getItemKey={(album) => album.id}
+				renderItem={(album) => {
+					const formattedReleaseDate = new Date(
 						album.release_date,
 					).toLocaleString("en-US", {
 						month: "short",
@@ -35,7 +30,7 @@ export default function ArtistDiscography() {
 							album.album_type?.substring(1);
 					}
 
-					const subtitle = `${formattedSubtitle} (${formatteReleaseDate})`;
+					const subtitle = `${formattedSubtitle} (${formattedReleaseDate})`;
 					return (
 						<CardItem
 							item={{
@@ -45,11 +40,10 @@ export default function ArtistDiscography() {
 								image: album.images.length > 0 ? album.images[0].url : "",
 								type: "albums",
 							}}
-							key={album.id}
 						/>
 					);
-				})}
-			</div>
+				}}
+			/>
 		</div>
 	);
 }

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
+import CardGrid from "~/components/card-grid";
 import CardItem from "~/components/card-item";
-import SquareSkeletons from "~/components/square-skeleton";
 import { searchItemsQuery } from "~/queries";
 
 export const Route = createFileRoute("/_protected/search/$query/albums")({
@@ -20,21 +20,17 @@ function RouteComponent() {
 		searchItemsQuery({ query, type: "album", limit: 50 }),
 	);
 
-	if (isPending) {
-		return <SquareSkeletons count={10} />;
-	}
-
 	if (isError) {
 		return <p>{error.message}</p>;
 	}
 
-	if (!data) {
-		return null;
-	}
-
 	return (
-		<div className="mt-4 grid grid-cols-5 items-stretch gap-8">
-			{data.albums.map((album) => (
+		<CardGrid
+			isPending={isPending}
+			skeletonCount={10}
+			items={data?.albums}
+			getItemKey={(album) => album.id}
+			renderItem={(album) => (
 				<CardItem
 					item={{
 						id: album.id,
@@ -46,9 +42,8 @@ function RouteComponent() {
 						subtitle: album.artists[0].name ?? "",
 						type: "albums",
 					}}
-					key={`search_results_album_${query}`}
 				/>
-			))}
-		</div>
+			)}
+		/>
 	);
 }

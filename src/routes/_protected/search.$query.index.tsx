@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
+import CardGrid from "~/components/card-grid";
 import CardItem from "~/components/card-item";
-import SquareSkeletons from "~/components/square-skeleton";
 import TracksTable from "~/components/tracks-table";
 import TracksTableSkeleton from "~/components/tracks-table-skeleton";
 import { searchItemsQuery } from "~/queries";
@@ -24,8 +24,8 @@ function RouteComponent() {
 		return (
 			<div className="space-y-10">
 				<TracksTableSkeleton />
-				<SquareSkeletons />
-				<SquareSkeletons />
+				<CardGrid isPending items={[]} />
+				<CardGrid isPending items={[]} />
 			</div>
 		);
 	}
@@ -36,7 +36,7 @@ function RouteComponent() {
 
 	return (
 		<>
-			{data.tracks && data.tracks.length > 0 && (
+			{data.tracks.length > 0 && (
 				<div className="flex flex-col items-stretch">
 					<h1>Tracks</h1>
 					<TracksTable
@@ -49,11 +49,13 @@ function RouteComponent() {
 				</div>
 			)}
 
-			{data.artists && data.artists.length > 0 && (
+			{data.artists.length > 0 && (
 				<div>
 					<h1>Artists</h1>
-					<div className="mt-4 grid grid-cols-5 items-stretch gap-8">
-						{data.artists.map((artist) => (
+					<CardGrid
+						items={data.artists}
+						getItemKey={(artist) => artist.id}
+						renderItem={(artist) => (
 							<CardItem
 								item={{
 									id: artist.id,
@@ -64,18 +66,19 @@ function RouteComponent() {
 									title: artist.name,
 									type: "artists",
 								}}
-								key={`search_results_artist_${query}_${artist.id}`}
 							/>
-						))}
-					</div>
+						)}
+					/>
 				</div>
 			)}
 
-			{data.albums && data.albums.length > 0 && (
+			{data.albums.length > 0 && (
 				<div>
 					<h1>Albums</h1>
-					<div className="mt-4 grid grid-cols-5 items-stretch gap-8">
-						{data.albums.map((album) => (
+					<CardGrid
+						items={data.albums}
+						getItemKey={(album) => album.id}
+						renderItem={(album) => (
 							<CardItem
 								item={{
 									id: album.id,
@@ -87,32 +90,30 @@ function RouteComponent() {
 									subtitle: album.artists[0].name ?? "",
 									type: "albums",
 								}}
-								key={`search_results_album_${query}`}
 							/>
-						))}
-					</div>
+						)}
+					/>
 				</div>
 			)}
 
-			{data.playlists && data.playlists.length > 0 && (
+			{data.playlists.filter((playlist) => playlist !== null).length > 0 && (
 				<div>
 					<h1>Playlists</h1>
-					<div className="mt-4 grid grid-cols-5 items-stretch gap-8">
-						{data.playlists
-							.filter((playlist) => playlist !== null)
-							.map((playlist) => (
-								<CardItem
-									item={{
-										id: playlist.id,
-										image: playlist.images?.[0]?.url ?? "",
-										title: playlist.name,
-										subtitle: playlist.description,
-										type: "playlists",
-									}}
-									key={`search_results_playlist_${query}`}
-								/>
-							))}
-					</div>
+					<CardGrid
+						items={data.playlists.filter((playlist) => playlist !== null)}
+						getItemKey={(playlist) => playlist.id}
+						renderItem={(playlist) => (
+							<CardItem
+								item={{
+									id: playlist.id,
+									image: playlist.images?.[0]?.url ?? "",
+									title: playlist.name,
+									subtitle: playlist.description,
+									type: "playlists",
+								}}
+							/>
+						)}
+					/>
 				</div>
 			)}
 		</>

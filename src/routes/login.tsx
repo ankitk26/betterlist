@@ -1,7 +1,6 @@
-import { SpinnerIcon } from "@phosphor-icons/react/dist/ssr";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Button } from "~/components/ui/button";
+import PendingButton from "~/components/pending-button";
 import { authClient } from "~/lib/auth-client";
 
 export const Route = createFileRoute("/login")({
@@ -19,16 +18,17 @@ function RouteComponent() {
 					Manage Spotify playlists effortlessly
 				</p>
 			</div>
-			<Button
+			<PendingButton
 				className="w-50"
 				onClick={async () => {
 					setIsLoading(true);
 					await authClient.signIn.social({ provider: "spotify" });
 				}}
+				isPending={isLoading}
 				size="lg"
 			>
-				{isLoading ? <SpinnerIcon className="animate-spin" /> : "Login"}
-			</Button>
+				Login
+			</PendingButton>
 		</div>
 	);
 }

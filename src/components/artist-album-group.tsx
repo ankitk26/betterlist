@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "@tanstack/react-router";
 import { artistAlbumGroupQuery } from "~/queries";
+import CardGrid from "./card-grid";
 import CardItem from "./card-item";
-import SquareSkeletons from "./square-skeleton";
 
 type Props = {
 	title: string;
@@ -15,19 +15,14 @@ export default function ArtistAlbumGroup({ title, group }: Props) {
 		artistAlbumGroupQuery({ artistId, group }),
 	);
 
-	if (isPending) {
-		return <SquareSkeletons />;
-	}
-
-	if (data && data.length === 0) {
-		return null;
-	}
-
 	return (
 		<div>
 			<h4>{title}</h4>
-			<div className="mt-4 grid grid-cols-5 items-stretch gap-8">
-				{data?.map((album) => (
+			<CardGrid
+				isPending={isPending}
+				items={data}
+				getItemKey={(album) => album.id}
+				renderItem={(album) => (
 					<CardItem
 						item={{
 							id: album.id,
@@ -36,10 +31,9 @@ export default function ArtistAlbumGroup({ title, group }: Props) {
 							image: album.images.length > 0 ? album.images[0].url : "",
 							type: "albums",
 						}}
-						key={album.id}
 					/>
-				))}
-			</div>
+				)}
+			/>
 		</div>
 	);
 }
