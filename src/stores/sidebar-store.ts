@@ -1,15 +1,14 @@
-import { create } from "zustand";
+import { Store } from "@tanstack/store";
 
 export type SidebarLibrary = "artists" | "playlists" | "albums";
 
-type SidebarState = {
+export type SidebarState = {
 	library: SidebarLibrary;
 };
 
-export const useSidebarStore = create<SidebarState>()(() => ({
-	library: "playlists",
-}));
+const initialState: SidebarState = { library: "playlists" };
 
-export const updateSidebarLibrary = (updatedLibrary: SidebarLibrary) => {
-	useSidebarStore.setState({ library: updatedLibrary });
-};
+/** Framework-agnostic sidebar state. Read with `useSelector` (see `~/stores/react`). */
+export const sidebarStore = new Store(initialState, ({ setState }) => ({
+	setLibrary: (library: SidebarLibrary) => setState(() => ({ library })),
+}));

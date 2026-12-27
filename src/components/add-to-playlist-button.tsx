@@ -11,7 +11,11 @@ import {
 import { addTracksToPlaylist } from "~/server-fns/add-tracks-to-playlist";
 import { updateLikedTracks } from "~/server-fns/update-liked-tracks";
 import { LIKED_SONGS_PLAYLIST_COVER_IMAGE } from "~/static/constants";
-import { usePlaylistEditorStore } from "~/stores/playlist-editor-store";
+import {
+	playlistEditorStore,
+	selectedTrackCount,
+} from "~/stores/playlist-editor-store";
+import { useSelector } from "~/stores/react";
 import { AddToPlaylistItem } from "./add-to-playlist-item";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
@@ -32,10 +36,10 @@ import { Skeleton } from "./ui/skeleton";
 const MAX_SELECTIONS = 5;
 
 export default function AddToPlaylistButton() {
-	const selectedTrackIds = usePlaylistEditorStore(
-		(store) => store.selectedTrackIds,
-	);
-	const clearAll = usePlaylistEditorStore((store) => store.clearAll);
+	// Subscribe to the count only; the selected ids are read imperatively when
+	// the mutation runs, so selection changes elsewhere never re-render this.
+	const selectedTrackCountValue = useSelector(selectedTrackCount);
+	const { clearAll } = playlistEditorStore.actions;
 	const [selectedPlaylists, setSelectedPlaylists] = useState<Set<string>>(
 		new Set(),
 	);
@@ -66,7 +70,7 @@ export default function AddToPlaylistButton() {
 					addTracksToPlaylistsMutation.mutateAsync({
 						data: {
 							playlistIds: [...selectedPlaylists],
-							trackIds: [...selectedTrackIds],
+							trackIds: [...playlistEditorStore.get().selectedTrackIds],
 						},
 					}),
 				);
@@ -75,7 +79,10 @@ export default function AddToPlaylistButton() {
 			if (hasLikedSongs) {
 				promises.push(
 					updateLikedTracksMutation.mutateAsync({
-						data: { trackIds: [...selectedTrackIds], action: "ADD" },
+						data: {
+							trackIds: [...playlistEditorStore.get().selectedTrackIds],
+							action: "ADD",
+						},
 					}),
 				);
 			}
@@ -164,7 +171,7 @@ export default function AddToPlaylistButton() {
 			<DialogTrigger
 				render={
 					<Button
-						disabled={selectedTrackIds.size === 0}
+						disabled={selectedTrackCountValue === 0}
 						size="xs"
 						variant="secondary"
 					>

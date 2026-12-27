@@ -11,7 +11,12 @@ import {
 import { deleteTracksFromPlaylist } from "~/server-fns/delete-tracks-from-playlist";
 import { updateLikedTracks } from "~/server-fns/update-liked-tracks";
 import { LIKED_SONGS_PLAYLIST_ID } from "~/static/constants";
-import { usePlaylistEditorStore } from "~/stores/playlist-editor-store";
+import {
+	hasSelectedTracks,
+	playlistEditorStore,
+	selectedTrackCount,
+} from "~/stores/playlist-editor-store";
+import { useSelector } from "~/stores/react";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -31,15 +36,15 @@ export default function DeletePlaylistTracksButton({
 	playlistId: string;
 }) {
 	const [isOpen, setIsOpen] = useState(false);
-	const selectedTrackIds = usePlaylistEditorStore(
-		(store) => store.selectedTrackIds,
-	);
-	const clearAll = usePlaylistEditorStore((store) => store.clearAll);
+	// Subscribe to derived slices only; the selected ids are read imperatively
+	// from the store when the mutation runs, so re-ticking rows never re-renders
+	// this dialog.
+	const selectedCount = useSelector(selectedTrackCount);
+	const isTracksSelected = useSelector(hasSelectedTracks);
 
 	const queryClient = useQueryClient();
 
-	const isTracksSelected = selectedTrackIds.size > 0;
-	const selectedCount = selectedTrackIds.size;
+	const { clearAll } = playlistEditorStore.actions;
 
 	const deleteTracksMutation = useMutation({
 		mutationFn: deleteTracksFromPlaylist,
@@ -82,18 +87,20 @@ export default function DeletePlaylistTracksButton({
 	});
 
 	const handleDeleteTracks = () => {
+		const selectedTrackIds = [...playlistEditorStore.get().selectedTrackIds];
+
 		if (playlistId !== LIKED_SONGS_PLAYLIST_ID) {
 			deleteTracksMutation.mutate({
 				data: {
 					playlistId,
-					trackIds: [...selectedTrackIds],
+					trackIds: selectedTrackIds,
 				},
 			});
 			return;
 		}
 
 		updateLikedTracksMutation.mutate({
-			data: { trackIds: [...selectedTrackIds], action: "DELETE" },
+			data: { trackIds: selectedTrackIds, action: "DELETE" },
 		});
 	};
 

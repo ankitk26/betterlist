@@ -1,6 +1,11 @@
 import { ClockIcon } from "@phosphor-icons/react/dist/ssr";
 import { cn } from "~/lib/utils";
-import { usePlaylistEditorStore } from "~/stores/playlist-editor-store";
+import {
+	hasSelectedTracks,
+	playlistEditorStore,
+	selectedTrackCount,
+} from "~/stores/playlist-editor-store";
+import { useSelector } from "~/stores/react";
 import type { Track } from "~/types";
 import { Checkbox } from "./ui/checkbox";
 import { Separator } from "./ui/separator";
@@ -14,14 +19,13 @@ export default function TracksTableHeader({
 	tracks: Track[];
 	canSelect?: boolean;
 }) {
-	const areAllTracksSelected = usePlaylistEditorStore(
-		(s) => s.selectedTrackIds.size === tracks.length,
-	);
-	const areTracksSelected = usePlaylistEditorStore(
-		(s) => s.selectedTrackIds.size > 0,
-	);
-	const addAll = usePlaylistEditorStore((s) => s.addAll);
-	const clearAll = usePlaylistEditorStore((s) => s.clearAll);
+	// Derived atoms: this header only re-renders when the count crosses a
+	// threshold, not on every individual selection write.
+	const selectedCount = useSelector(selectedTrackCount);
+	const areTracksSelected = useSelector(hasSelectedTracks);
+	const areAllTracksSelected = selectedCount === tracks.length;
+
+	const { addAll, clearAll } = playlistEditorStore.actions;
 
 	return (
 		<>

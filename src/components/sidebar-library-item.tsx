@@ -2,8 +2,8 @@ import { MusicNoteIcon } from "@phosphor-icons/react/dist/ssr";
 import { Link } from "@tanstack/react-router";
 import { Image } from "@unpic/react";
 import { cn } from "~/lib/utils";
-import { useSidebarStore } from "~/stores/sidebar-store";
-
+import { useSelector } from "~/stores/react";
+import { sidebarStore } from "~/stores/sidebar-store";
 type Props = {
 	id: string;
 	image: string;
@@ -17,7 +17,7 @@ export default function SidebarLibraryItem({
 	title,
 	subtitle,
 }: Props) {
-	const library = useSidebarStore((store) => store.library);
+	const library = useSelector(sidebarStore, (store) => store.library);
 
 	const href = `/${library}/${id}`;
 

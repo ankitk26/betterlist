@@ -1,13 +1,12 @@
-import { create } from "zustand";
+import { Store } from "@tanstack/store";
 
-type GlobalState = {
+export type GlobalState = {
 	searchInput: string;
 };
 
-export const useGlobalStore = create<GlobalState>()(() => ({
-	searchInput: "",
-}));
+const initialState: GlobalState = { searchInput: "" };
 
-export const setSearchInput = (val: string) => {
-	useGlobalStore.setState({ searchInput: val });
-};
+/** Framework-agnostic global app state. Read with `useSelector` (see `~/stores/react`). */
+export const globalStore = new Store(initialState, ({ setState }) => ({
+	setSearchInput: (searchInput: string) => setState(() => ({ searchInput })),
+}));

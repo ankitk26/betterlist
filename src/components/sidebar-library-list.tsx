@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { userAlbumsQuery, userArtistsQuery } from "~/queries";
-import { useSidebarStore } from "~/stores/sidebar-store";
+import { useSelector } from "~/stores/react";
+import { sidebarStore } from "~/stores/sidebar-store";
 import SidebarLibraryItem from "./sidebar-library-item";
 import SidebarSkeleton from "./sidebar-skeleton";
 
@@ -9,7 +10,7 @@ type Props = {
 };
 
 export default function SidebarLibraryList({ type }: Props) {
-	const library = useSidebarStore((store) => store.library);
+	const library = useSelector(sidebarStore, (store) => store.library);
 
 	const { data: albums, isPending: isAlbumsPending } = useQuery({
 		...userAlbumsQuery,

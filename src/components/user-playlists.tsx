@@ -1,11 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { userPlaylistsQuery } from "~/queries";
-import { useSidebarStore } from "~/stores/sidebar-store";
+import { useSelector } from "~/stores/react";
+import { sidebarStore } from "~/stores/sidebar-store";
 import SidebarLibraryItem from "./sidebar-library-item";
 import SidebarSkeleton from "./sidebar-skeleton";
 
 export default function UserPlaylists() {
-	const library = useSidebarStore((store) => store.library);
+	const library = useSelector(sidebarStore, (store) => store.library);
 
 	const { data, isPending } = useQuery({
 		...userPlaylistsQuery,

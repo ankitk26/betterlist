@@ -1,5 +1,6 @@
 import { memo } from "react";
-import { usePlaylistEditorStore } from "~/stores/playlist-editor-store";
+import { playlistEditorStore } from "~/stores/playlist-editor-store";
+import { useSelector } from "~/stores/react";
 import { Checkbox } from "./ui/checkbox";
 
 type Props = {
@@ -13,20 +14,15 @@ function PureTracksTableRowCheckbox({
 	trackId,
 	canSelect = true,
 }: Props) {
-	const isSelected = usePlaylistEditorStore((s) =>
+	// Subscribes to a boolean slice: only this row re-renders when its own
+	// selection state flips, not the table.
+	const isSelected = useSelector(playlistEditorStore, (s) =>
 		s.selectedTrackIds.has(trackId),
 	);
 
-	const addTrack = usePlaylistEditorStore((store) => store.add);
-	const removeTrack = usePlaylistEditorStore((store) => store.remove);
-
-	const toggle = () => {
-		if (isSelected) {
-			removeTrack(trackId);
-		} else {
-			addTrack(trackId);
-		}
-	};
+	const { add, remove } = playlistEditorStore.actions;
+	const select = () => add(trackId);
+	const deselect = () => remove(trackId);
 
 	if (!canSelect) {
 		return (
@@ -39,7 +35,7 @@ function PureTracksTableRowCheckbox({
 	return (
 		<div
 			className="group/checkbox relative col-span-1 flex cursor-pointer items-center"
-			onClick={toggle}
+			onClick={isSelected ? deselect : select}
 		>
 			<span
 				className={`text-sm text-muted-foreground transition-opacity duration-100 ease-out ${
@@ -57,9 +53,9 @@ function PureTracksTableRowCheckbox({
 					checked={isSelected}
 					onCheckedChange={(checked) => {
 						if (checked) {
-							addTrack(trackId);
+							select();
 						} else {
-							removeTrack(trackId);
+							deselect();
 						}
 					}}
 				/>

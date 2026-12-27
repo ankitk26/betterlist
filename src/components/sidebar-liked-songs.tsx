@@ -3,11 +3,12 @@ import { Link } from "@tanstack/react-router";
 import { Image } from "@unpic/react";
 import { likedSongsCountQuery } from "~/queries";
 import { LIKED_SONGS_PLAYLIST_COVER_IMAGE } from "~/static/constants";
-import { useSidebarStore } from "~/stores/sidebar-store";
+import { useSelector } from "~/stores/react";
+import { sidebarStore } from "~/stores/sidebar-store";
 import { Skeleton } from "./ui/skeleton";
 
 export default function SidebarLikedSongs() {
-	const library = useSidebarStore((store) => store.library);
+	const library = useSelector(sidebarStore, (store) => store.library);
 
 	const { data, isPending } = useQuery({
 		...likedSongsCountQuery,
