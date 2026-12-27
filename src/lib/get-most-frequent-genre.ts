@@ -1,22 +1,22 @@
 export const getMostFrequentGenre = (genres: string[]) => {
-	let mostFrequentGenre = "";
-	const genreFrequencyMap: Record<string, number> = {};
-	let maxCounter = 0;
-
+	// A Map counts every genre, whatever its name. A plain object inherits
+	// Object.prototype names ("constructor", "toString", ...), which were
+	// silently skipped by the count.
+	const counts = new Map<string, number>();
 	for (const genre of genres) {
-		// set counter to 1 if genre is found for the first time
-		if (genreFrequencyMap[genre] === undefined) {
-			genreFrequencyMap[genre] = 1;
-		} else {
-			genreFrequencyMap[genre]++;
-		}
-		const currCounter = genreFrequencyMap[genre];
+		counts.set(genre, (counts.get(genre) ?? 0) + 1);
+	}
 
-		// update maxCounter and mostFrequentGenre if higher count is found
-		if (currCounter > maxCounter) {
-			mostFrequentGenre = genre;
-			maxCounter = currCounter;
+	const top = Math.max(...counts.values());
+
+	// Among genres tied at the top count, the first to reach it wins.
+	const running = new Map<string, number>();
+	for (const genre of genres) {
+		const count = (running.get(genre) ?? 0) + 1;
+		running.set(genre, count);
+		if (count === top) {
+			return genre;
 		}
 	}
-	return mostFrequentGenre;
+	return "";
 };
