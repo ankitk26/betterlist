@@ -1,15 +1,15 @@
 import { betterFetch } from "@better-fetch/fetch";
 import { createServerFn } from "@tanstack/react-start";
-import { z } from "zod";
+import { spotifyIdSchema } from "~/lib/spotify-id";
 import { SPOTIFY_API_BASE_URL } from "~/static/constants";
 import type { Album } from "~/types";
-import { getAuthSession } from "./get-auth-session";
+import { getSpotifyContext } from "./get-spotify-context.server";
 
 export const getArtistDiscography = createServerFn({ method: "GET" })
-	.validator(z.string())
+	.validator(spotifyIdSchema)
 	.handler(async ({ data: artistId }) => {
-		const session = await getAuthSession();
-		if (!session) {
+		const spotify = await getSpotifyContext();
+		if (!spotify) {
 			throw new Error("Invalid request");
 		}
 
@@ -19,18 +19,18 @@ export const getArtistDiscography = createServerFn({ method: "GET" })
 		const { data: albumData, error: albumError } = await betterFetch<{
 			items: Album[];
 		}>(albumsEndpoint, {
-			baseURL: albumsEndpoint.startsWith("https") ? "" : SPOTIFY_API_BASE_URL,
+			baseURL: SPOTIFY_API_BASE_URL,
 			headers: {
-				Authorization: `Bearer ${session.user.accessToken}`,
+				Authorization: `Bearer ${spotify.token}`,
 			},
 		});
 
 		const { data: singleData, error: singleError } = await betterFetch<{
 			items: Album[];
 		}>(singlesEndpoint, {
-			baseURL: singlesEndpoint.startsWith("https") ? "" : SPOTIFY_API_BASE_URL,
+			baseURL: SPOTIFY_API_BASE_URL,
 			headers: {
-				Authorization: `Bearer ${session.user.accessToken}`,
+				Authorization: `Bearer ${spotify.token}`,
 			},
 		});
 

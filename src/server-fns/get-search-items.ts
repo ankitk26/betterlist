@@ -3,7 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { SPOTIFY_API_BASE_URL } from "~/static/constants";
 import type { Album, Artist, Playlist, Track } from "~/types";
-import { getAuthSession } from "./get-auth-session";
+import { getSpotifyContext } from "./get-spotify-context.server";
 
 const paramSchema = z.object({
 	type: z.enum(["artist", "album", "track", "playlist", "all"]).default("all"),
@@ -31,8 +31,8 @@ type SearchResults = {
 export const getSearchItems = createServerFn({ method: "GET" })
 	.validator(paramSchema)
 	.handler(async ({ data }) => {
-		const session = await getAuthSession();
-		if (!session) {
+		const spotify = await getSpotifyContext();
+		if (!spotify) {
 			throw new Error("Invalid request");
 		}
 
@@ -41,14 +41,14 @@ export const getSearchItems = createServerFn({ method: "GET" })
 			searchType = "album,artist,track,playlist";
 		}
 
-		const endpoint = `/search?q=${data.query}&market=from_token&type=${searchType}&limit=${data.limit}`;
+		const endpoint = `/search?q=${encodeURIComponent(data.query)}&market=from_token&type=${searchType}&limit=${data.limit}`;
 
 		const { data: responseData, error } = await betterFetch<SearchResults>(
 			endpoint,
 			{
-				baseURL: endpoint.startsWith("https") ? "" : SPOTIFY_API_BASE_URL,
+				baseURL: SPOTIFY_API_BASE_URL,
 				headers: {
-					Authorization: `Bearer ${session.user.accessToken}`,
+					Authorization: `Bearer ${spotify.token}`,
 				},
 			},
 		);

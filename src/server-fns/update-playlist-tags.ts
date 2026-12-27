@@ -8,22 +8,23 @@ import {
 	MAX_TAGS_PER_PLAYLIST,
 	normalizePlaylistTags,
 } from "~/lib/playlist-tags";
-import { getAuthSession } from "./get-auth-session";
+import { spotifyIdSchema } from "~/lib/spotify-id";
+import { getSpotifyContext } from "./get-spotify-context.server";
 
 export const updatePlaylistTags = createServerFn({ method: "POST" })
 	.validator(
 		z.object({
-			playlistId: z.string(),
+			playlistId: spotifyIdSchema,
 			tags: z.array(z.string().max(MAX_TAG_LENGTH)).max(MAX_TAGS_PER_PLAYLIST),
 		}),
 	)
 	.handler(async ({ data: { playlistId, tags } }) => {
-		const session = await getAuthSession();
-		if (!session) {
+		const spotify = await getSpotifyContext();
+		if (!spotify) {
 			throw new Error("Invalid request");
 		}
 
-		const userId = session.user.id;
+		const userId = spotify.userId;
 		const normalizedTags = normalizePlaylistTags(tags);
 
 		const clearExisting = db

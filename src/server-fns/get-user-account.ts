@@ -1,6 +1,5 @@
 import { betterFetch } from "@better-fetch/fetch";
 import { account } from "@schema";
-import { createServerFn } from "@tanstack/react-start";
 import type { Session } from "better-auth";
 import { eq } from "drizzle-orm";
 import { db } from "void/db";
@@ -117,9 +116,3 @@ export async function fetchUserAccount(
 
 	return { token: accountData.accessToken, accountId: accountData.accountId };
 }
-
-export const getUserAccount = createServerFn({ method: "GET" })
-	.validator((session: Session) => session)
-	.handler(async ({ data: session }) => {
-		return fetchUserAccount(session);
-	});

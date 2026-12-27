@@ -3,23 +3,23 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { SPOTIFY_API_BASE_URL } from "~/static/constants";
 import type { Playlist } from "~/types";
-import { getAuthSession } from "./get-auth-session";
+import { getSpotifyContext } from "./get-spotify-context.server";
 
 export const createPlaylist = createServerFn({ method: "POST" })
 	.validator(z.string())
 	.handler(async ({ data: playlistName }) => {
-		const session = await getAuthSession();
-		if (!session) {
+		const spotify = await getSpotifyContext();
+		if (!spotify) {
 			throw new Error("Invalid request");
 		}
 
-		const endpoint = `/users/${session.user.accountId}/playlists`;
+		const endpoint = `/users/${spotify.accountId}/playlists`;
 
 		const { data: newPlaylist, error } = await betterFetch<Playlist>(endpoint, {
 			method: "POST",
 			baseURL: SPOTIFY_API_BASE_URL,
 			headers: {
-				Authorization: `Bearer ${session.user.accessToken}`,
+				Authorization: `Bearer ${spotify.token}`,
 			},
 			body: {
 				name: playlistName,

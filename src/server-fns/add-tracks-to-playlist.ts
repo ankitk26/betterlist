@@ -1,19 +1,20 @@
 import { betterFetch } from "@better-fetch/fetch";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { spotifyIdSchema } from "~/lib/spotify-id";
 import { SPOTIFY_API_BASE_URL } from "~/static/constants";
-import { getAuthSession } from "./get-auth-session";
+import { getSpotifyContext } from "./get-spotify-context.server";
 
 export const addTracksToPlaylist = createServerFn({ method: "POST" })
 	.validator(
 		z.object({
-			trackIds: z.array(z.string()),
-			playlistIds: z.array(z.string()),
+			trackIds: z.array(spotifyIdSchema),
+			playlistIds: z.array(spotifyIdSchema),
 		}),
 	)
 	.handler(async ({ data }) => {
-		const session = await getAuthSession();
-		if (!session) {
+		const spotify = await getSpotifyContext();
+		if (!spotify) {
 			throw new Error("Invalid request");
 		}
 
@@ -49,7 +50,7 @@ export const addTracksToPlaylist = createServerFn({ method: "POST" })
 					method: "POST",
 					baseURL: SPOTIFY_API_BASE_URL,
 					headers: {
-						Authorization: `Bearer ${session.user.accessToken}`,
+						Authorization: `Bearer ${spotify.token}`,
 					},
 					body: {
 						uris: formattedTrackIds,

@@ -18,31 +18,37 @@ export default function PlaylistDescription({
 }) {
 	return (
 		<p className="mt-3 text-sm font-medium text-muted-foreground">
-			{parse(DOMPurify.sanitize(description), {
-				replace: (domNode: DOMNode) => {
-					// Type guard to check if node is a custom DOM node with name
-					if (
-						typeof domNode === "object" &&
-						"name" in domNode &&
-						domNode.name === "a"
-					) {
-						const node = domNode as CustomDOMNode;
-						const props = node.attribs ? attributesToProps(node.attribs) : {};
+			{parse(
+				DOMPurify.sanitize(description, {
+					ALLOWED_TAGS: ["a", "b", "br"],
+					ALLOWED_ATTR: ["href"],
+				}),
+				{
+					replace: (domNode: DOMNode) => {
+						// Type guard to check if node is a custom DOM node with name
+						if (
+							typeof domNode === "object" &&
+							"name" in domNode &&
+							domNode.name === "a"
+						) {
+							const node = domNode as CustomDOMNode;
+							const props = node.attribs ? attributesToProps(node.attribs) : {};
 
-						return (
-							<a
-								{...props}
-								className="text-sky-500 hover:underline"
-								rel="noopener noreferrer"
-								target="_blank"
-							>
-								{node.children ? domToReact(node.children) : null}
-							</a>
-						);
-					}
-					return domNode;
+							return (
+								<a
+									{...props}
+									className="text-sky-500 hover:underline"
+									rel="noopener noreferrer"
+									target="_blank"
+								>
+									{node.children ? domToReact(node.children) : null}
+								</a>
+							);
+						}
+						return domNode;
+					},
 				},
-			})}
+			)}
 		</p>
 	);
 }

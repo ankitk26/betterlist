@@ -3,7 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { SPOTIFY_API_BASE_URL } from "~/static/constants";
 import type { Track } from "~/types";
-import { getAuthSession } from "./get-auth-session";
+import { getSpotifyContext } from "./get-spotify-context.server";
 
 const paramSchema = z.object({
 	range: z
@@ -17,8 +17,8 @@ export type UserTopTracksParams = z.input<typeof paramSchema>;
 export const getUserTopTracks = createServerFn({ method: "GET" })
 	.validator(paramSchema)
 	.handler(async ({ data }) => {
-		const session = await getAuthSession();
-		if (!session) {
+		const spotify = await getSpotifyContext();
+		if (!spotify) {
 			throw new Error("Invalid request");
 		}
 
@@ -27,9 +27,9 @@ export const getUserTopTracks = createServerFn({ method: "GET" })
 		const { data: responseData, error } = await betterFetch<{ items: Track[] }>(
 			endpoint,
 			{
-				baseURL: endpoint.startsWith("https") ? "" : SPOTIFY_API_BASE_URL,
+				baseURL: SPOTIFY_API_BASE_URL,
 				headers: {
-					Authorization: `Bearer ${session.user.accessToken}`,
+					Authorization: `Bearer ${spotify.token}`,
 				},
 			},
 		);

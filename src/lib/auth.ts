@@ -1,8 +1,6 @@
 import { betterAuth } from "better-auth";
-import { customSession } from "better-auth/plugins";
 import { env as bindings } from "cloudflare:workers";
 import { env } from "void/env";
-import { fetchUserAccount } from "../server-fns/get-user-account";
 
 export const auth = betterAuth({
 	database: bindings.DB,
@@ -15,6 +13,15 @@ export const auth = betterAuth({
 			enabled: true,
 			maxAge: 10 * 60, // cache duration in seconds
 		},
+	},
+
+	// D1-backed so the counter is shared across Worker isolates.
+	// Stricter special rules for sign-in paths still apply (3 per 10s).
+	rateLimit: {
+		enabled: true,
+		window: 60,
+		max: 10,
+		storage: "database",
 	},
 
 	socialProviders: {
@@ -41,25 +48,6 @@ export const auth = betterAuth({
 		},
 	},
 
-	plugins: [
-		customSession(async ({ session: authSession, user: authUser }) => {
-			const { token, accountId } = await fetchUserAccount(authSession);
-			if (!token) {
-				return {
-					session: authSession,
-					user: { ...authUser, accessToken: null, accountId },
-				};
-			}
-			return {
-				user: {
-					...authUser,
-					accessToken: token,
-					accountId,
-				},
-				session: authSession,
-			};
-		}),
-	],
 	// databaseHooks: {
 	// 	account: {
 	// 		create: {

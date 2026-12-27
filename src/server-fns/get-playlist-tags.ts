@@ -2,12 +2,12 @@ import { playlistTag } from "@schema";
 import { createServerFn } from "@tanstack/react-start";
 import { asc, eq } from "drizzle-orm";
 import { db } from "void/db";
-import { getAuthSession } from "./get-auth-session";
+import { getSpotifyContext } from "./get-spotify-context.server";
 
 export const getPlaylistTags = createServerFn({ method: "GET" }).handler(
 	async () => {
-		const session = await getAuthSession();
-		if (!session) {
+		const spotify = await getSpotifyContext();
+		if (!spotify) {
 			throw new Error("Invalid request");
 		}
 
@@ -17,7 +17,7 @@ export const getPlaylistTags = createServerFn({ method: "GET" }).handler(
 				tag: playlistTag.tag,
 			})
 			.from(playlistTag)
-			.where(eq(playlistTag.userId, session.user.id))
+			.where(eq(playlistTag.userId, spotify.userId))
 			.orderBy(asc(playlistTag.tag));
 
 		const tagsByPlaylist: Record<string, string[]> = {};
