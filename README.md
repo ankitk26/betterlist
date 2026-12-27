@@ -77,6 +77,8 @@ There is nothing to deploy manually. If a schema change is needed: `void db gene
 | `pnpm run lint`    | Lint with `vp lint`                  |
 | `pnpm run fmt`     | Format with `vp fmt`                 |
 
+Commits are formatted automatically: run `git config core.hooksPath .githooks` once per clone to install the pre-commit hook, which runs `vp fmt` and restages whatever it changed.
+
 ## Support
 
 Open an issue on [GitHub Issues](https://github.com/ankitk26/betterlist/issues).
