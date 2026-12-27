@@ -2,7 +2,7 @@ import { useSelector } from "~/stores/react";
 import { type SidebarLibrary, sidebarStore } from "~/stores/sidebar-store";
 import { Button } from "./ui/button";
 
-export default function LibraryBadge({ type }: { type: SidebarLibrary }) {
+export default function LibraryTabs({ type }: { type: SidebarLibrary }) {
 	const library = useSelector(sidebarStore, (store) => store.library);
 
 	return (

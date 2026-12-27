@@ -28,7 +28,7 @@ type Props = {
 };
 
 export default function RemoveDuplicatesButton({ playlistId, tracks }: Props) {
-	const { queryClient } = useRouteContext({ from: "/_protected" });
+	const { queryClient } = useRouteContext({ from: "/_authenticated" });
 
 	// Calculate the duplicate tracks
 	const trackCheckMap: Record<string, { firstPosition: number; track: Track }> =

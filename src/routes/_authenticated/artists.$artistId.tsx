@@ -10,7 +10,7 @@ import {
 	artistTopTracksQuery,
 } from "~/queries";
 
-export const Route = createFileRoute("/_protected/artists/$artistId")({
+export const Route = createFileRoute("/_authenticated/artists/$artistId")({
 	loader: ({ context, params }) => {
 		const { artistId } = params;
 		const { queryClient } = context;

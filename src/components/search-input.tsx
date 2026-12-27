@@ -1,11 +1,10 @@
 import { useNavigate } from "@tanstack/react-router";
-import { globalStore } from "~/stores/global-store";
-import { useSelector } from "~/stores/react";
+import { useState } from "react";
 import { Input } from "./ui/input";
 
 export default function SearchInput() {
 	const navigate = useNavigate();
-	const searchInput = useSelector(globalStore, (store) => store.searchInput);
+	const [searchInput, setSearchInput] = useState("");
 
 	const handleSubmit = (e: React.FormEvent) => {
 		e.preventDefault();
@@ -22,7 +21,7 @@ export default function SearchInput() {
 		>
 			<Input
 				className="w-full grow border-border dark:border-none"
-				onChange={(e) => globalStore.actions.setSearchInput(e.target.value)}
+				onChange={(e) => setSearchInput(e.target.value)}
 				placeholder="Artists, Songs, Playlists"
 				spellCheck={false}
 				value={searchInput}

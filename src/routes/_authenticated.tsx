@@ -6,7 +6,7 @@ import MobileSidebar from "~/components/mobile-sidebar";
 import Sidebar from "~/components/sidebar";
 import { ScrollArea } from "~/components/ui/scroll-area";
 
-export const Route = createFileRoute("/_protected")({
+export const Route = createFileRoute("/_authenticated")({
 	beforeLoad: ({ context }) => {
 		const session = context.session;
 

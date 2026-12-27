@@ -7,7 +7,7 @@ import { artistByIdQuery } from "~/queries";
 import { Badge } from "./ui/badge";
 
 export default function ArtistHero() {
-	const { artistId } = useParams({ from: "/_protected/artists/$artistId" });
+	const { artistId } = useParams({ from: "/_authenticated/artists/$artistId" });
 	const { data: artist, isPending } = useQuery(artistByIdQuery(artistId));
 
 	if (isPending) {

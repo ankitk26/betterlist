@@ -14,7 +14,7 @@ import {
 } from "./ui/dropdown-menu";
 
 export default function HeaderAvatar() {
-	const { session } = useRouteContext({ from: "/_protected" });
+	const { session } = useRouteContext({ from: "/_authenticated" });
 	const navigate = useNavigate();
 
 	return (

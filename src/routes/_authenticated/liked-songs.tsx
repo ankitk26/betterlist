@@ -12,7 +12,7 @@ import { formatCount } from "~/lib/pluralize";
 import { likedSongsInfiniteQuery } from "~/queries";
 import { LIKED_SONGS_PLAYLIST_ID } from "~/static/constants";
 
-export const Route = createFileRoute("/_protected/collection/tracks")({
+export const Route = createFileRoute("/_authenticated/liked-songs")({
 	loader: ({ context }) =>
 		context.queryClient
 			.fetchInfiniteQuery({ ...likedSongsInfiniteQuery, pages: 1 })
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/_protected/collection/tracks")({
 });
 
 function RouteComponent() {
-	const { session } = useRouteContext({ from: "/_protected" });
+	const { session } = useRouteContext({ from: "/_authenticated" });
 	const {
 		data: tracksData,
 		fetchNextPage,

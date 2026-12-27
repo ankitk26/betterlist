@@ -10,7 +10,7 @@ type Props = {
 };
 
 export default function ArtistAlbumGroup({ title, group }: Props) {
-	const { artistId } = useParams({ from: "/_protected/artists/$artistId" });
+	const { artistId } = useParams({ from: "/_authenticated/artists/$artistId" });
 	const { data, isPending } = useQuery(
 		artistAlbumGroupQuery({ artistId, group }),
 	);

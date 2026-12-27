@@ -6,7 +6,7 @@ import TracksTableActions from "./tracks-table-actions";
 import TracksTableSkeleton from "./tracks-table-skeleton";
 
 export default function ArtistTopTracks() {
-	const { artistId } = useParams({ from: "/_protected/artists/$artistId" });
+	const { artistId } = useParams({ from: "/_authenticated/artists/$artistId" });
 	const { data, isPending } = useQuery(artistTopTracksQuery(artistId));
 
 	if (isPending) {

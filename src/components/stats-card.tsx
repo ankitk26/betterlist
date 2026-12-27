@@ -21,7 +21,7 @@ function getRangeTitle(range: Props["range"]): string {
 	}
 }
 
-export default function StatsWrapped(props: Props) {
+export default function StatsCard(props: Props) {
 	const { data: tracks } = useSuspenseQuery(
 		userTopTracksQuery({ limit: 5, range: props.range }),
 	);

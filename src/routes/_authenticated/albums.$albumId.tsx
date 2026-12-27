@@ -6,7 +6,7 @@ import TracksTable from "~/components/tracks-table";
 import TracksTableActions from "~/components/tracks-table-actions";
 import { albumByIdQuery } from "~/queries";
 
-export const Route = createFileRoute("/_protected/albums/$albumId")({
+export const Route = createFileRoute("/_authenticated/albums/$albumId")({
 	loader: ({ context, params }) =>
 		context.queryClient
 			.ensureQueryData(albumByIdQuery(params.albumId))

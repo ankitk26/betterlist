@@ -22,7 +22,7 @@ export default function SidebarLikedSongs() {
 				className: "bg-secondary",
 			}}
 			className="flex w-full min-w-0 items-center gap-3 overflow-hidden p-2 hover:bg-secondary"
-			to="/collection/tracks"
+			to="/liked-songs"
 		>
 			<Image
 				alt="Liked playlist cover"

@@ -16,7 +16,7 @@ type Props = {
 };
 
 export default function TracksTableActions(props: Props) {
-	const { session } = useRouteContext({ from: "/_protected" });
+	const { session } = useRouteContext({ from: "/_authenticated" });
 	const isOwner =
 		!!props.playlistOwnerId && props.playlistOwnerId === session.user.accountId;
 

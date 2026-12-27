@@ -30,7 +30,7 @@ const searchTypes: SearchType[] = searchFilterTags.map((tag) => tag.type);
 const isSearchType = (value: unknown): value is SearchType =>
 	typeof value === "string" && searchTypes.includes(value as SearchType);
 
-export const Route = createFileRoute("/_protected/search")({
+export const Route = createFileRoute("/_authenticated/search")({
 	validateSearch: (search: Record<string, unknown>): SearchSearch => {
 		return {
 			q: typeof search.q === "string" ? search.q : undefined,

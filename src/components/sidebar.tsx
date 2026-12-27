@@ -1,5 +1,5 @@
 import CreatePlaylistDialog from "./create-playlist-dialog";
-import LibraryBadge from "./library-badge";
+import LibraryTabs from "./library-tabs";
 import SidebarLibrary from "./sidebar-library";
 import { ScrollArea } from "./ui/scroll-area";
 
@@ -13,9 +13,9 @@ export function SidebarContent() {
 			<CreatePlaylistDialog />
 
 			<div className="my-6 grid grid-cols-3 items-center gap-2">
-				<LibraryBadge type="playlists" />
-				<LibraryBadge type="albums" />
-				<LibraryBadge type="artists" />
+				<LibraryTabs type="playlists" />
+				<LibraryTabs type="albums" />
+				<LibraryTabs type="artists" />
 			</div>
 
 			<div className="min-w-0 flex-1 overflow-hidden">

@@ -9,7 +9,7 @@ import TracksTableActions from "~/components/tracks-table-actions";
 import { Button } from "~/components/ui/button";
 import { playlistByIdQuery, playlistTracksInfiniteQuery } from "~/queries";
 
-export const Route = createFileRoute("/_protected/playlists/$playlistId")({
+export const Route = createFileRoute("/_authenticated/playlists/$playlistId")({
 	loader: ({ context, params }) =>
 		Promise.all([
 			context.queryClient.ensureQueryData(playlistByIdQuery(params.playlistId)),

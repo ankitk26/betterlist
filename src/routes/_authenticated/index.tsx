@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Suspense } from "react";
-import StatsWrapped from "~/components/stats-wrapped";
+import StatsCard from "~/components/stats-card";
 import { Skeleton } from "~/components/ui/skeleton";
 import { userTopArtistsQuery, userTopTracksQuery } from "~/queries";
 
-export const Route = createFileRoute("/_protected/")({
+export const Route = createFileRoute("/_authenticated/")({
 	loader: ({ context }) => {
 		const { queryClient } = context;
 		const ranges = ["short_term", "medium_term", "long_term"] as const;
@@ -32,9 +32,9 @@ function RouteComponent() {
 						</>
 					}
 				>
-					<StatsWrapped range="short_term" />
-					<StatsWrapped range="medium_term" />
-					<StatsWrapped range="long_term" />
+					<StatsCard range="short_term" />
+					<StatsCard range="medium_term" />
+					<StatsCard range="long_term" />
 				</Suspense>
 			</div>
 		</section>

@@ -5,7 +5,7 @@ import CardGrid from "./card-grid";
 import CardItem from "./card-item";
 
 export default function ArtistDiscography() {
-	const { artistId } = useParams({ from: "/_protected/artists/$artistId" });
+	const { artistId } = useParams({ from: "/_authenticated/artists/$artistId" });
 	const { data, isPending } = useQuery(artistDiscographyQuery(artistId));
 
 	return (
