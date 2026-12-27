@@ -2,7 +2,6 @@ import { useHotkey } from "@tanstack/react-hotkeys";
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { useTheme } from "better-themes";
 import Header from "~/components/header";
-import MobileSearch from "~/components/mobile-search";
 import MobileSidebar from "~/components/mobile-sidebar";
 import Sidebar from "~/components/sidebar";
 import { ScrollArea } from "~/components/ui/scroll-area";
@@ -55,7 +54,6 @@ function RouteComponent() {
 				</div>
 			</div>
 			<MobileSidebar />
-			<MobileSearch />
 		</div>
 	);
 }

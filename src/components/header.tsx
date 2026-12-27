@@ -3,8 +3,12 @@ import {
 	ListIcon,
 	MagnifyingGlassIcon,
 } from "@phosphor-icons/react/dist/ssr";
-import { Link, useCanGoBack, useRouter } from "@tanstack/react-router";
-import { globalStore } from "~/stores/global-store";
+import {
+	Link,
+	useCanGoBack,
+	useNavigate,
+	useRouter,
+} from "@tanstack/react-router";
 import { sidebarStore } from "~/stores/sidebar-store";
 import HeaderAvatar from "./header-avatar";
 import SearchInput from "./search-input";
@@ -13,6 +17,7 @@ import { Button } from "./ui/button";
 export default function Header() {
 	const canGoBack = useCanGoBack();
 	const router = useRouter();
+	const navigate = useNavigate();
 
 	return (
 		<header className="sticky top-0 z-50 mx-4 flex items-center justify-between p-2 max-md:mx-2 max-md:px-1">
@@ -54,7 +59,7 @@ export default function Header() {
 				<Button
 					aria-label="Search"
 					className="md:hidden"
-					onClick={() => globalStore.actions.setSearchOpen(true)}
+					onClick={() => navigate({ to: "/search" })}
 					size="icon-sm"
 					variant="ghost"
 				>

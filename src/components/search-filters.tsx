@@ -1,40 +1,55 @@
-import { Link, useParams, useRouterState } from "@tanstack/react-router";
+import { cn } from "cn";
 import { Badge } from "./ui/badge";
 
 const searchFilterTags = [
-	{ label: "All", to: "/search/$query" },
-	{ label: "Songs", to: "/search/$query/tracks" },
-	{ label: "Albums", to: "/search/$query/albums" },
-	{ label: "Artists", to: "/search/$query/artists" },
-	{ label: "Playlists", to: "/search/$query/playlists" },
+	{ label: "All", type: "all" },
+	{ label: "Songs", type: "tracks" },
+	{ label: "Albums", type: "albums" },
+	{ label: "Artists", type: "artists" },
+	{ label: "Playlists", type: "playlists" },
 ] as const;
 
-export default function SearchFilters() {
-	const { query } = useParams({ from: "/_protected/search/$query" });
-	const pathname = useRouterState({ select: (s) => s.location.pathname });
+export type SearchType = (typeof searchFilterTags)[number]["type"];
 
+type Props = {
+	activeType: SearchType;
+	/** Non-interactive until there is a query to filter by. */
+	disabled?: boolean;
+	onTypeChange?: (type: SearchType) => void;
+};
+
+export default function SearchFilters({
+	activeType,
+	disabled = false,
+	onTypeChange,
+}: Props) {
 	return (
-		<div className="flex flex-wrap items-center gap-2 text-sm">
+		<div
+			className={cn(
+				"flex flex-wrap items-center gap-2 text-sm",
+				disabled && "pointer-events-none opacity-50",
+			)}
+			aria-disabled={disabled}
+			role="tablist"
+			aria-label="Search filters"
+		>
 			{searchFilterTags.map((tag) => {
-				// "All" is the index route; only an exact pathname match is
-				// active, otherwise it would highlight for every sub-tab too.
-				const href =
-					tag.to === "/search/$query"
-						? `/search/${encodeURIComponent(query)}`
-						: `/search/${encodeURIComponent(query)}${tag.to.replace("/search/$query", "")}`;
-				const isActive = pathname === href;
+				const isActive = activeType === tag.type;
 
 				return (
-					<Link
-						aria-current={isActive ? "page" : undefined}
+					<button
+						aria-current={isActive ? "true" : undefined}
+						aria-selected={isActive}
+						className="border-0 bg-transparent p-0"
 						key={tag.label}
-						params={{ query }}
-						to={tag.to}
+						onClick={() => onTypeChange?.(tag.type)}
+						role="tab"
+						type="button"
 					>
 						<Badge variant={isActive ? "default" : "secondary"}>
 							{tag.label}
 						</Badge>
-					</Link>
+					</button>
 				);
 			})}
 		</div>

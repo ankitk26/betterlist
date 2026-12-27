@@ -11,7 +11,7 @@ export default function SearchInput() {
 		e.preventDefault();
 		e.stopPropagation();
 		if (searchInput !== "") {
-			void navigate({ to: "/search/$query", params: { query: searchInput } });
+			void navigate({ to: "/search", search: { q: searchInput } });
 		}
 	};
 

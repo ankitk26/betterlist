@@ -12,17 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as ProtectedRouteImport } from './routes/_protected'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ProtectedIndexRouteImport } from './routes/_protected/index'
+import { Route as ProtectedSearchRouteImport } from './routes/_protected/search'
 import { Route as ProtectedAlbumsAlbumIdRouteImport } from './routes/_protected/albums.$albumId'
 import { Route as ProtectedArtistsArtistIdRouteImport } from './routes/_protected/artists.$artistId'
 import { Route as ProtectedCollectionTracksRouteImport } from './routes/_protected/collection.tracks'
 import { Route as ProtectedPlaylistsPlaylistIdRouteImport } from './routes/_protected/playlists.$playlistId'
-import { Route as ProtectedSearchQueryRouteImport } from './routes/_protected/search.$query'
 import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
-import { Route as ProtectedSearchQueryIndexRouteImport } from './routes/_protected/search.$query.index'
-import { Route as ProtectedSearchQueryAlbumsRouteImport } from './routes/_protected/search.$query.albums'
-import { Route as ProtectedSearchQueryArtistsRouteImport } from './routes/_protected/search.$query.artists'
-import { Route as ProtectedSearchQueryPlaylistsRouteImport } from './routes/_protected/search.$query.playlists'
-import { Route as ProtectedSearchQueryTracksRouteImport } from './routes/_protected/search.$query.tracks'
 
 const ProtectedRoute = ProtectedRouteImport.update({
   id: '/_protected',
@@ -36,6 +31,11 @@ const LoginRoute = LoginRouteImport.update({
 const ProtectedIndexRoute = ProtectedIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => ProtectedRoute,
+} as any)
+const ProtectedSearchRoute = ProtectedSearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => ProtectedRoute,
 } as any)
 const ProtectedAlbumsAlbumIdRoute = ProtectedAlbumsAlbumIdRouteImport.update({
@@ -61,139 +61,76 @@ const ProtectedPlaylistsPlaylistIdRoute =
     path: '/playlists/$playlistId',
     getParentRoute: () => ProtectedRoute,
   } as any)
-const ProtectedSearchQueryRoute = ProtectedSearchQueryRouteImport.update({
-  id: '/search/$query',
-  path: '/search/$query',
-  getParentRoute: () => ProtectedRoute,
-} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProtectedSearchQueryIndexRoute =
-  ProtectedSearchQueryIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => ProtectedSearchQueryRoute,
-  } as any)
-const ProtectedSearchQueryAlbumsRoute =
-  ProtectedSearchQueryAlbumsRouteImport.update({
-    id: '/albums',
-    path: '/albums',
-    getParentRoute: () => ProtectedSearchQueryRoute,
-  } as any)
-const ProtectedSearchQueryArtistsRoute =
-  ProtectedSearchQueryArtistsRouteImport.update({
-    id: '/artists',
-    path: '/artists',
-    getParentRoute: () => ProtectedSearchQueryRoute,
-  } as any)
-const ProtectedSearchQueryPlaylistsRoute =
-  ProtectedSearchQueryPlaylistsRouteImport.update({
-    id: '/playlists',
-    path: '/playlists',
-    getParentRoute: () => ProtectedSearchQueryRoute,
-  } as any)
-const ProtectedSearchQueryTracksRoute =
-  ProtectedSearchQueryTracksRouteImport.update({
-    id: '/tracks',
-    path: '/tracks',
-    getParentRoute: () => ProtectedSearchQueryRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof ProtectedIndexRoute
   '/login': typeof LoginRoute
+  '/search': typeof ProtectedSearchRoute
   '/albums/$albumId': typeof ProtectedAlbumsAlbumIdRoute
   '/artists/$artistId': typeof ProtectedArtistsArtistIdRoute
   '/collection/tracks': typeof ProtectedCollectionTracksRoute
   '/playlists/$playlistId': typeof ProtectedPlaylistsPlaylistIdRoute
-  '/search/$query': typeof ProtectedSearchQueryRouteWithChildren
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/search/$query/albums': typeof ProtectedSearchQueryAlbumsRoute
-  '/search/$query/artists': typeof ProtectedSearchQueryArtistsRoute
-  '/search/$query/playlists': typeof ProtectedSearchQueryPlaylistsRoute
-  '/search/$query/tracks': typeof ProtectedSearchQueryTracksRoute
-  '/search/$query/': typeof ProtectedSearchQueryIndexRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
+  '/search': typeof ProtectedSearchRoute
   '/': typeof ProtectedIndexRoute
   '/albums/$albumId': typeof ProtectedAlbumsAlbumIdRoute
   '/artists/$artistId': typeof ProtectedArtistsArtistIdRoute
   '/collection/tracks': typeof ProtectedCollectionTracksRoute
   '/playlists/$playlistId': typeof ProtectedPlaylistsPlaylistIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/search/$query/albums': typeof ProtectedSearchQueryAlbumsRoute
-  '/search/$query/artists': typeof ProtectedSearchQueryArtistsRoute
-  '/search/$query/playlists': typeof ProtectedSearchQueryPlaylistsRoute
-  '/search/$query/tracks': typeof ProtectedSearchQueryTracksRoute
-  '/search/$query': typeof ProtectedSearchQueryIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_protected': typeof ProtectedRouteWithChildren
   '/login': typeof LoginRoute
+  '/_protected/search': typeof ProtectedSearchRoute
   '/_protected/': typeof ProtectedIndexRoute
   '/_protected/albums/$albumId': typeof ProtectedAlbumsAlbumIdRoute
   '/_protected/artists/$artistId': typeof ProtectedArtistsArtistIdRoute
   '/_protected/collection/tracks': typeof ProtectedCollectionTracksRoute
   '/_protected/playlists/$playlistId': typeof ProtectedPlaylistsPlaylistIdRoute
-  '/_protected/search/$query': typeof ProtectedSearchQueryRouteWithChildren
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/_protected/search/$query/albums': typeof ProtectedSearchQueryAlbumsRoute
-  '/_protected/search/$query/artists': typeof ProtectedSearchQueryArtistsRoute
-  '/_protected/search/$query/playlists': typeof ProtectedSearchQueryPlaylistsRoute
-  '/_protected/search/$query/tracks': typeof ProtectedSearchQueryTracksRoute
-  '/_protected/search/$query/': typeof ProtectedSearchQueryIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/login'
+    | '/search'
     | '/albums/$albumId'
     | '/artists/$artistId'
     | '/collection/tracks'
     | '/playlists/$playlistId'
-    | '/search/$query'
     | '/api/auth/$'
-    | '/search/$query/albums'
-    | '/search/$query/artists'
-    | '/search/$query/playlists'
-    | '/search/$query/tracks'
-    | '/search/$query/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
+    | '/search'
     | '/'
     | '/albums/$albumId'
     | '/artists/$artistId'
     | '/collection/tracks'
     | '/playlists/$playlistId'
     | '/api/auth/$'
-    | '/search/$query/albums'
-    | '/search/$query/artists'
-    | '/search/$query/playlists'
-    | '/search/$query/tracks'
-    | '/search/$query'
   id:
     | '__root__'
     | '/_protected'
     | '/login'
+    | '/_protected/search'
     | '/_protected/'
     | '/_protected/albums/$albumId'
     | '/_protected/artists/$artistId'
     | '/_protected/collection/tracks'
     | '/_protected/playlists/$playlistId'
-    | '/_protected/search/$query'
     | '/api/auth/$'
-    | '/_protected/search/$query/albums'
-    | '/_protected/search/$query/artists'
-    | '/_protected/search/$query/playlists'
-    | '/_protected/search/$query/tracks'
-    | '/_protected/search/$query/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -225,6 +162,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedIndexRouteImport
       parentRoute: typeof ProtectedRoute
     }
+    '/_protected/search': {
+      id: '/_protected/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof ProtectedSearchRouteImport
+      parentRoute: typeof ProtectedRoute
+    }
     '/_protected/albums/$albumId': {
       id: '/_protected/albums/$albumId'
       path: '/albums/$albumId'
@@ -253,13 +197,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedPlaylistsPlaylistIdRouteImport
       parentRoute: typeof ProtectedRoute
     }
-    '/_protected/search/$query': {
-      id: '/_protected/search/$query'
-      path: '/search/$query'
-      fullPath: '/search/$query'
-      preLoaderRoute: typeof ProtectedSearchQueryRouteImport
-      parentRoute: typeof ProtectedRoute
-    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -267,79 +204,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_protected/search/$query/': {
-      id: '/_protected/search/$query/'
-      path: '/'
-      fullPath: '/search/$query/'
-      preLoaderRoute: typeof ProtectedSearchQueryIndexRouteImport
-      parentRoute: typeof ProtectedSearchQueryRoute
-    }
-    '/_protected/search/$query/albums': {
-      id: '/_protected/search/$query/albums'
-      path: '/albums'
-      fullPath: '/search/$query/albums'
-      preLoaderRoute: typeof ProtectedSearchQueryAlbumsRouteImport
-      parentRoute: typeof ProtectedSearchQueryRoute
-    }
-    '/_protected/search/$query/artists': {
-      id: '/_protected/search/$query/artists'
-      path: '/artists'
-      fullPath: '/search/$query/artists'
-      preLoaderRoute: typeof ProtectedSearchQueryArtistsRouteImport
-      parentRoute: typeof ProtectedSearchQueryRoute
-    }
-    '/_protected/search/$query/playlists': {
-      id: '/_protected/search/$query/playlists'
-      path: '/playlists'
-      fullPath: '/search/$query/playlists'
-      preLoaderRoute: typeof ProtectedSearchQueryPlaylistsRouteImport
-      parentRoute: typeof ProtectedSearchQueryRoute
-    }
-    '/_protected/search/$query/tracks': {
-      id: '/_protected/search/$query/tracks'
-      path: '/tracks'
-      fullPath: '/search/$query/tracks'
-      preLoaderRoute: typeof ProtectedSearchQueryTracksRouteImport
-      parentRoute: typeof ProtectedSearchQueryRoute
-    }
   }
 }
 
-interface ProtectedSearchQueryRouteChildren {
-  ProtectedSearchQueryAlbumsRoute: typeof ProtectedSearchQueryAlbumsRoute
-  ProtectedSearchQueryArtistsRoute: typeof ProtectedSearchQueryArtistsRoute
-  ProtectedSearchQueryPlaylistsRoute: typeof ProtectedSearchQueryPlaylistsRoute
-  ProtectedSearchQueryTracksRoute: typeof ProtectedSearchQueryTracksRoute
-  ProtectedSearchQueryIndexRoute: typeof ProtectedSearchQueryIndexRoute
-}
-
-const ProtectedSearchQueryRouteChildren: ProtectedSearchQueryRouteChildren = {
-  ProtectedSearchQueryAlbumsRoute: ProtectedSearchQueryAlbumsRoute,
-  ProtectedSearchQueryArtistsRoute: ProtectedSearchQueryArtistsRoute,
-  ProtectedSearchQueryPlaylistsRoute: ProtectedSearchQueryPlaylistsRoute,
-  ProtectedSearchQueryTracksRoute: ProtectedSearchQueryTracksRoute,
-  ProtectedSearchQueryIndexRoute: ProtectedSearchQueryIndexRoute,
-}
-
-const ProtectedSearchQueryRouteWithChildren =
-  ProtectedSearchQueryRoute._addFileChildren(ProtectedSearchQueryRouteChildren)
-
 interface ProtectedRouteChildren {
+  ProtectedSearchRoute: typeof ProtectedSearchRoute
   ProtectedIndexRoute: typeof ProtectedIndexRoute
   ProtectedAlbumsAlbumIdRoute: typeof ProtectedAlbumsAlbumIdRoute
   ProtectedArtistsArtistIdRoute: typeof ProtectedArtistsArtistIdRoute
   ProtectedCollectionTracksRoute: typeof ProtectedCollectionTracksRoute
   ProtectedPlaylistsPlaylistIdRoute: typeof ProtectedPlaylistsPlaylistIdRoute
-  ProtectedSearchQueryRoute: typeof ProtectedSearchQueryRouteWithChildren
 }
 
 const ProtectedRouteChildren: ProtectedRouteChildren = {
+  ProtectedSearchRoute: ProtectedSearchRoute,
   ProtectedIndexRoute: ProtectedIndexRoute,
   ProtectedAlbumsAlbumIdRoute: ProtectedAlbumsAlbumIdRoute,
   ProtectedArtistsArtistIdRoute: ProtectedArtistsArtistIdRoute,
   ProtectedCollectionTracksRoute: ProtectedCollectionTracksRoute,
   ProtectedPlaylistsPlaylistIdRoute: ProtectedPlaylistsPlaylistIdRoute,
-  ProtectedSearchQueryRoute: ProtectedSearchQueryRouteWithChildren,
 }
 
 const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(
