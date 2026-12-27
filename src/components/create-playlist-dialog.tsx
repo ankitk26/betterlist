@@ -2,7 +2,7 @@ import { PlusIcon } from "@phosphor-icons/react/dist/ssr";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type React from "react";
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "~/components/ui/toast";
 import { userPlaylistsQuery } from "~/queries";
 import { createPlaylist } from "~/server-fns/create-playlist";
 import type { Playlist } from "~/types";

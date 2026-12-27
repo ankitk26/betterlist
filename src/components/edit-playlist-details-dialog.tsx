@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "~/components/ui/toast";
 import { invalidatePlaylistData } from "~/lib/query-invalidation";
 import { updatePlaylistDetails } from "~/server-fns/update-playlist-details";
 import type { Playlist } from "~/types";

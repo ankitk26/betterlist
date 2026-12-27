@@ -1,7 +1,7 @@
 import { SpinnerIcon } from "@phosphor-icons/react/dist/ssr";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "~/components/ui/toast";
 import { formatCount } from "~/lib/pluralize";
 import {
 	invalidateLikedSongs,
@@ -170,14 +170,10 @@ export default function AddToPlaylistButton() {
 					</Badge>
 				</div>
 
-				{/* Liked Songs - Special option outside of MAX 5 limit */}
-				<div
-					className="flex cursor-pointer items-center gap-3 border border-border bg-card p-3 transition-colors hover:bg-accent/50"
-					onClick={() =>
-						!updateLikedTracksMutation.isPending &&
-						setAddToLikedSongs((prevState) => !prevState)
-					}
-				>
+				{/* Liked Songs - Special option outside of MAX 5 limit.
+				    A label gives the whole row one activation path so a tap on
+				    the checkbox and a tap on the card can't both toggle it. */}
+				<label className="flex cursor-pointer items-center gap-3 border border-border bg-card p-3 transition-colors hover:bg-accent/50">
 					<Checkbox
 						checked={addToLikedSongs}
 						className="shrink-0"
@@ -191,16 +187,16 @@ export default function AddToPlaylistButton() {
 						alt="Liked Songs cover"
 						className="h-12 w-12 object-cover"
 					/>
-					<div className="flex-1">
-						<div className="text-sm font-medium">Liked Songs</div>
-						<div className="text-xs text-muted-foreground">
+					<span className="min-w-0 flex-1">
+						<span className="block text-sm font-medium">Liked Songs</span>
+						<span className="block text-xs text-muted-foreground">
 							Save to your library
-						</div>
-					</div>
+						</span>
+					</span>
 					{updateLikedTracksMutation.isPending && (
 						<SpinnerIcon className="h-4 w-4 animate-spin text-muted-foreground" />
 					)}
-				</div>
+				</label>
 
 				<Separator className="my-2" />
 

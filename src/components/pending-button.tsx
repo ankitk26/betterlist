@@ -3,8 +3,12 @@ import type React from "react";
 import { cn } from "~/lib/utils";
 import { Button } from "./ui/button";
 
-type PendingButtonProps = React.ComponentProps<typeof Button> & {
+type PendingButtonProps = Omit<
+	React.ComponentProps<typeof Button>,
+	"children"
+> & {
 	isPending: boolean;
+	children?: React.ReactNode;
 };
 
 /**

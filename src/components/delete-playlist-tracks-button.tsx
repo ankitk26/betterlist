@@ -1,7 +1,7 @@
 import { SpinnerIcon } from "@phosphor-icons/react/dist/ssr";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "~/components/ui/toast";
 import { pluralNoun } from "~/lib/pluralize";
 import {
 	invalidateLikedSongs,

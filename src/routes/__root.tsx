@@ -9,7 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { ThemeProvider } from "better-themes";
 import type { ReactNode } from "react";
-import { Toaster } from "~/components/ui/sonner";
+import { Toaster } from "~/components/ui/toast";
 import { authSessionQuery } from "~/queries";
 import type { getAuthSession } from "~/server-fns/get-auth-session";
 import appCss from "../app.css?url";
@@ -62,7 +62,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 					enableSystem
 				>
 					{children}
-					<Toaster style={{ fontFamily: "inherit" }} />
+					<Toaster />
 					{import.meta.env.DEV && (
 						<ReactQueryDevtools buttonPosition="bottom-right" />
 					)}
