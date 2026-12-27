@@ -63,7 +63,9 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 				>
 					{children}
 					<Toaster style={{ fontFamily: "inherit" }} />
-					<ReactQueryDevtools buttonPosition="bottom-right" />
+					{import.meta.env.DEV && (
+						<ReactQueryDevtools buttonPosition="bottom-right" />
+					)}
 				</ThemeProvider>
 				<Scripts />
 			</body>

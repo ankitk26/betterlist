@@ -1,4 +1,4 @@
-import { SignOutIcon, UserIcon } from "@phosphor-icons/react";
+import { SignOutIcon, UserIcon } from "@phosphor-icons/react/dist/ssr";
 import { useNavigate, useRouteContext } from "@tanstack/react-router";
 import { Image } from "@unpic/react";
 import { authClient } from "~/lib/auth-client";

@@ -1,4 +1,4 @@
-import { UserSoundIcon } from "@phosphor-icons/react";
+import { UserSoundIcon } from "@phosphor-icons/react/dist/ssr";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "@tanstack/react-router";
 import { Image } from "@unpic/react";

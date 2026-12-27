@@ -1,15 +1,9 @@
-import { betterFetch } from "@better-fetch/fetch";
 import { createServerFn } from "@tanstack/react-start";
-import { SPOTIFY_API_BASE_URL } from "~/static/constants";
-import type { Track } from "~/types";
+import { spotifyGetOr } from "~/lib/spotify.server";
 import { getSpotifyContext } from "./get-spotify-context.server";
 
-export type LikedSongs = {
+type LikedSongsPage = {
 	total: number;
-	items: {
-		track: Track;
-	}[];
-	next: string | null;
 };
 
 export const getLikedSongsCount = createServerFn({ method: "GET" }).handler(
@@ -19,27 +13,14 @@ export const getLikedSongsCount = createServerFn({ method: "GET" }).handler(
 			throw new Error("Invalid request");
 		}
 
-		const endpoint = "/me/tracks?limit=50";
-
-		const { data: responseData, error } = await betterFetch<LikedSongs>(
-			endpoint,
-			{
-				baseURL: SPOTIFY_API_BASE_URL,
-				headers: {
-					Authorization: `Bearer ${spotify.token}`,
-				},
-			},
+		const response = await spotifyGetOr<LikedSongsPage | null>(
+			spotify.token,
+			"/me/tracks?limit=50",
+			null,
 		);
 
-		if (error) {
-			console.log(error);
-			return {
-				count: 0,
-			};
-		}
-
 		return {
-			count: responseData.total,
+			count: response?.total ?? 0,
 		};
 	},
 );

@@ -1,4 +1,4 @@
-import { MusicNoteIcon } from "@phosphor-icons/react";
+import { MusicNoteIcon } from "@phosphor-icons/react/dist/ssr";
 import { cn } from "~/lib/utils";
 import type { Playlist } from "~/types";
 import { Card, CardContent } from "./ui/card";

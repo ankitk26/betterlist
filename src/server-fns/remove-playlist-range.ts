@@ -1,8 +1,7 @@
-import { betterFetch } from "@better-fetch/fetch";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { spotifyIdSchema } from "~/lib/spotify-id";
-import { SPOTIFY_API_BASE_URL } from "~/static/constants";
+import { spotifyGetOr, spotifySend } from "~/lib/spotify.server";
 import { getSpotifyContext } from "./get-spotify-context.server";
 
 type PlaylistItemsPage = {
@@ -40,18 +39,13 @@ export const removePlaylistRange = createServerFn({ method: "POST" })
 				fields: "total,items(track(uri,name))",
 			});
 
-			const { data: page, error } = await betterFetch<PlaylistItemsPage>(
+			const page = await spotifyGetOr<PlaylistItemsPage | null>(
+				spotify.token,
 				`/playlists/${playlistId}/items?${query}`,
-				{
-					baseURL: SPOTIFY_API_BASE_URL,
-					headers: {
-						Authorization: `Bearer ${spotify.token}`,
-					},
-				},
+				null,
 			);
 
-			if (error) {
-				console.error(error);
+			if (!page) {
 				throw new Error("Something went wrong");
 			}
 
@@ -97,21 +91,12 @@ export const removePlaylistRange = createServerFn({ method: "POST" })
 
 		const uris = [...targetUris];
 		for (let i = 0; i < uris.length; i += PAGE_SIZE) {
-			const { error } = await betterFetch(`/playlists/${playlistId}/items`, {
+			await spotifySend(spotify.token, `/playlists/${playlistId}/items`, {
 				method: "DELETE",
-				baseURL: SPOTIFY_API_BASE_URL,
-				headers: {
-					Authorization: `Bearer ${spotify.token}`,
-				},
 				body: {
 					items: uris.slice(i, i + PAGE_SIZE).map((uri) => ({ uri })),
 				},
 			});
-
-			if (error) {
-				console.error(error);
-				throw new Error("Something went wrong");
-			}
 		}
 
 		return { removed: target.length };

@@ -1,18 +1,15 @@
 import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 import { getAlbumById } from "~/server-fns/get-album-by-id";
-import { getArtistAlbums } from "~/server-fns/get-artist-albums";
-import { getArtistAppearsOn } from "~/server-fns/get-artist-appears-on";
+import { getArtistAlbumGroup } from "~/server-fns/get-artist-album-group";
+import type { ArtistAlbumGroupParams } from "~/server-fns/get-artist-album-group";
 import { getArtistById } from "~/server-fns/get-artist-by-id";
-import { getArtistCompilation } from "~/server-fns/get-artist-compilation";
 import { getArtistDiscography } from "~/server-fns/get-artist-discography";
-import { getArtistSingles } from "~/server-fns/get-artist-singles";
 import { getArtistTopTracks } from "~/server-fns/get-artist-top-tracks";
 import { getAuthSession } from "~/server-fns/get-auth-session";
 import { getLikedSongs } from "~/server-fns/get-liked-songs";
 import { getLikedSongsCount } from "~/server-fns/get-liked-songs-count";
 import { getPlaylistById } from "~/server-fns/get-playlist-by-id";
 import { getPlaylistTracks } from "~/server-fns/get-playlist-tracks";
-import { getRecentlyPlayed } from "~/server-fns/get-recently-played";
 import {
 	getSearchItems,
 	type SearchItemsParams,
@@ -67,11 +64,6 @@ export const userTopArtistsQuery = (params: UserTopArtistsParams) =>
 		queryFn: () => getUserTopArtists({ data: { ...params } }),
 	});
 
-export const recentlyPlayedQuery = queryOptions({
-	queryKey: ["recently_played"],
-	queryFn: () => getRecentlyPlayed(),
-});
-
 export const albumByIdQuery = (albumId: string) =>
 	queryOptions({
 		queryKey: ["album", albumId],
@@ -90,34 +82,16 @@ export const artistTopTracksQuery = (artistId: string) =>
 		queryFn: () => getArtistTopTracks({ data: artistId }),
 	});
 
-export const artistAlbumsQuery = (artistId: string) =>
-	queryOptions({
-		queryKey: ["artist", "albums", artistId],
-		queryFn: () => getArtistAlbums({ data: artistId }),
-	});
-
 export const artistDiscographyQuery = (artistId: string) =>
 	queryOptions({
 		queryKey: ["artist", "discography", artistId],
 		queryFn: () => getArtistDiscography({ data: artistId }),
 	});
 
-export const artistSinglesQuery = (artistId: string) =>
+export const artistAlbumGroupQuery = (params: ArtistAlbumGroupParams) =>
 	queryOptions({
-		queryKey: ["artist", "singles", artistId],
-		queryFn: () => getArtistSingles({ data: artistId }),
-	});
-
-export const artistCompilationQuery = (artistId: string) =>
-	queryOptions({
-		queryKey: ["artist", "compilation", artistId],
-		queryFn: () => getArtistCompilation({ data: artistId }),
-	});
-
-export const artistAppearsOnQuery = (artistId: string) =>
-	queryOptions({
-		queryKey: ["artist", "appears_on", artistId],
-		queryFn: () => getArtistAppearsOn({ data: artistId }),
+		queryKey: ["artist", "album_group", params.group, params.artistId],
+		queryFn: () => getArtistAlbumGroup({ data: params }),
 	});
 
 export const playlistByIdQuery = (playlistId: string) =>

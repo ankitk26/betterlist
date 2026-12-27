@@ -1,8 +1,7 @@
-import { betterFetch } from "@better-fetch/fetch";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { spotifyIdSchema } from "~/lib/spotify-id";
-import { SPOTIFY_API_BASE_URL } from "~/static/constants";
+import { spotifySend } from "~/lib/spotify.server";
 import { getSpotifyContext } from "./get-spotify-context.server";
 
 export const updateLikedTracks = createServerFn({ method: "POST" })
@@ -31,22 +30,13 @@ export const updateLikedTracks = createServerFn({ method: "POST" })
 		}
 
 		for (const trackBatch of trackBatches) {
-			const endpoint = `/me/tracks`;
-
-			const { error } = await betterFetch(endpoint, {
-				method: data.action === "ADD" ? "PUT" : "DELETE",
-				baseURL: SPOTIFY_API_BASE_URL,
-				headers: {
-					Authorization: `Bearer ${spotify.token}`,
+			// Spotify takes the track ids as a query parameter here, not a body
+			await spotifySend(
+				spotify.token,
+				`/me/tracks?ids=${trackBatch.join(",")}`,
+				{
+					method: data.action === "ADD" ? "PUT" : "DELETE",
 				},
-				query: {
-					ids: trackBatch.join(","),
-				},
-			});
-
-			if (error) {
-				console.error(error);
-				throw new Error("Something went wrong");
-			}
+			);
 		}
 	});

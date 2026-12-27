@@ -1,4 +1,4 @@
-import { MusicNoteIcon } from "@phosphor-icons/react";
+import { MusicNoteIcon } from "@phosphor-icons/react/dist/ssr";
 import { Image } from "@unpic/react";
 
 type Props = {

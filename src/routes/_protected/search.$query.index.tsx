@@ -7,6 +7,10 @@ import TracksTableSkeleton from "~/components/tracks-table-skeleton";
 import { searchItemsQuery } from "~/queries";
 
 export const Route = createFileRoute("/_protected/search/$query/")({
+	loader: ({ context, params }) =>
+		context.queryClient
+			.ensureQueryData(searchItemsQuery({ query: params.query, type: "all" }))
+			.catch(() => undefined),
 	component: RouteComponent,
 });
 

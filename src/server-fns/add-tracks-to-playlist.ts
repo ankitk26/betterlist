@@ -1,8 +1,7 @@
-import { betterFetch } from "@better-fetch/fetch";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { spotifyIdSchema } from "~/lib/spotify-id";
-import { SPOTIFY_API_BASE_URL } from "~/static/constants";
+import { spotifySend } from "~/lib/spotify.server";
 import { getSpotifyContext } from "./get-spotify-context.server";
 
 export const addTracksToPlaylist = createServerFn({ method: "POST" })
@@ -44,23 +43,10 @@ export const addTracksToPlaylist = createServerFn({ method: "POST" })
 					(trackId) => `spotify:track:${trackId}`,
 				);
 
-				const endpoint = `/playlists/${playlistId}/items`;
-
-				const { error } = await betterFetch(endpoint, {
+				await spotifySend(spotify.token, `/playlists/${playlistId}/items`, {
 					method: "POST",
-					baseURL: SPOTIFY_API_BASE_URL,
-					headers: {
-						Authorization: `Bearer ${spotify.token}`,
-					},
-					body: {
-						uris: formattedTrackIds,
-					},
+					body: { uris: formattedTrackIds },
 				});
-
-				if (error) {
-					console.error(error);
-					throw new Error("Something went wrong");
-				}
 			}
 		}
 	});

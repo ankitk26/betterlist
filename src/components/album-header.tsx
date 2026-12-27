@@ -1,4 +1,4 @@
-import { DotIcon, VinylRecordIcon } from "@phosphor-icons/react";
+import { DotIcon, VinylRecordIcon } from "@phosphor-icons/react/dist/ssr";
 import { Link } from "@tanstack/react-router";
 import { Image } from "@unpic/react";
 import type { getAlbumById } from "~/server-fns/get-album-by-id";

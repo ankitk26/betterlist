@@ -1,7 +1,6 @@
-import { betterFetch } from "@better-fetch/fetch";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { SPOTIFY_API_BASE_URL } from "~/static/constants";
+import { spotifyGetOr } from "~/lib/spotify.server";
 import type { Album, Artist, Playlist, Track } from "~/types";
 import { getSpotifyContext } from "./get-spotify-context.server";
 
@@ -28,6 +27,13 @@ type SearchResults = {
 	};
 };
 
+const EMPTY_RESULTS = {
+	tracks: [],
+	artists: [],
+	albums: [],
+	playlists: [],
+};
+
 export const getSearchItems = createServerFn({ method: "GET" })
 	.validator(paramSchema)
 	.handler(async ({ data }) => {
@@ -43,30 +49,20 @@ export const getSearchItems = createServerFn({ method: "GET" })
 
 		const endpoint = `/search?q=${encodeURIComponent(data.query)}&market=from_token&type=${searchType}&limit=${data.limit}`;
 
-		const { data: responseData, error } = await betterFetch<SearchResults>(
+		const response = await spotifyGetOr<SearchResults | null>(
+			spotify.token,
 			endpoint,
-			{
-				baseURL: SPOTIFY_API_BASE_URL,
-				headers: {
-					Authorization: `Bearer ${spotify.token}`,
-				},
-			},
+			null,
 		);
 
-		if (error) {
-			console.log(error);
-			return {
-				tracks: [],
-				artists: [],
-				albums: [],
-				playlists: [],
-			};
+		if (!response) {
+			return EMPTY_RESULTS;
 		}
 
 		return {
-			tracks: responseData.tracks?.items ?? [],
-			artists: responseData.artists?.items ?? [],
-			albums: responseData.albums?.items ?? [],
-			playlists: responseData.playlists?.items ?? [],
+			tracks: response.tracks?.items ?? [],
+			artists: response.artists?.items ?? [],
+			albums: response.albums?.items ?? [],
+			playlists: response.playlists?.items ?? [],
 		};
 	});

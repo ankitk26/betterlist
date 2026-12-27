@@ -1,4 +1,4 @@
-import { MusicNoteIcon } from "@phosphor-icons/react";
+import { MusicNoteIcon } from "@phosphor-icons/react/dist/ssr";
 import { Link } from "@tanstack/react-router";
 import { Image } from "@unpic/react";
 import { cn } from "~/lib/utils";

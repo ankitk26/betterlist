@@ -7,6 +7,10 @@ import TracksTableActions from "~/components/tracks-table-actions";
 import { albumByIdQuery } from "~/queries";
 
 export const Route = createFileRoute("/_protected/albums/$albumId")({
+	loader: ({ context, params }) =>
+		context.queryClient
+			.ensureQueryData(albumByIdQuery(params.albumId))
+			.catch(() => undefined),
 	component: RouteComponent,
 });
 

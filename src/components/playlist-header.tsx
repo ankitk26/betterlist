@@ -1,4 +1,4 @@
-import { DotIcon, MusicNoteIcon } from "@phosphor-icons/react";
+import { DotIcon, MusicNoteIcon } from "@phosphor-icons/react/dist/ssr";
 import { Image } from "@unpic/react";
 import type { getPlaylistById } from "~/server-fns/get-playlist-by-id";
 import PlaylistDescription from "./playlist-description";

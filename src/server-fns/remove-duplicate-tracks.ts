@@ -1,8 +1,7 @@
-import { betterFetch } from "@better-fetch/fetch";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { spotifyIdSchema } from "~/lib/spotify-id";
-import { SPOTIFY_API_BASE_URL } from "~/static/constants";
+import { spotifySend } from "~/lib/spotify.server";
 import { getSpotifyContext } from "./get-spotify-context.server";
 
 export const removeDuplicateTracks = createServerFn({ method: "POST" })
@@ -53,23 +52,11 @@ export const removeDuplicateTracks = createServerFn({ method: "POST" })
 				uri: `spotify:track:${trackId}`,
 			}));
 
-			const deleteEndpoint = `/playlists/${data.playlistId}/items`;
-
-			const { error: deleteError } = await betterFetch(deleteEndpoint, {
+			await spotifySend(spotify.token, `/playlists/${data.playlistId}/items`, {
 				method: "DELETE",
-				baseURL: SPOTIFY_API_BASE_URL,
-				headers: {
-					Authorization: `Bearer ${spotify.token}`,
-				},
-				body: {
-					items: formattedTrackIds,
-				},
+				body: { items: formattedTrackIds },
+				errorMessage: "Failed to delete tracks",
 			});
-
-			if (deleteError) {
-				console.error("Error deleting tracks:", deleteError);
-				throw new Error("Failed to delete tracks");
-			}
 		}
 
 		// Step 2: Collect all positions to keep with their track IDs
@@ -104,24 +91,15 @@ export const removeDuplicateTracks = createServerFn({ method: "POST" })
 				trackToAdd.originalPosition - deletedBeforePosition + insertedCount;
 
 			const formattedTrackId = `spotify:track:${trackToAdd.trackId}`;
-			const addEndpoint = `/playlists/${data.playlistId}/items`;
 
-			const { error: addError } = await betterFetch(addEndpoint, {
+			await spotifySend(spotify.token, `/playlists/${data.playlistId}/items`, {
 				method: "POST",
-				baseURL: SPOTIFY_API_BASE_URL,
-				headers: {
-					Authorization: `Bearer ${spotify.token}`,
-				},
 				body: {
 					uris: [formattedTrackId],
 					position: adjustedPosition,
 				},
+				errorMessage: "Failed to add track",
 			});
-
-			if (addError) {
-				console.error("Error adding track:", addError);
-				throw new Error("Failed to add track");
-			}
 
 			insertedCount++;
 		}

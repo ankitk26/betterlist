@@ -1,4 +1,4 @@
-import { MonitorIcon, MoonIcon, SunIcon } from "@phosphor-icons/react";
+import { MonitorIcon, MoonIcon, SunIcon } from "@phosphor-icons/react/dist/ssr";
 import { useTheme } from "better-themes";
 import { Button } from "./ui/button";
 

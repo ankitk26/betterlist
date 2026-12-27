@@ -5,6 +5,12 @@ import SquareSkeletons from "~/components/square-skeleton";
 import { searchItemsQuery } from "~/queries";
 
 export const Route = createFileRoute("/_protected/search/$query/artists")({
+	loader: ({ context, params }) =>
+		context.queryClient
+			.ensureQueryData(
+				searchItemsQuery({ query: params.query, type: "artist", limit: 50 }),
+			)
+			.catch(() => undefined),
 	component: RouteComponent,
 });
 

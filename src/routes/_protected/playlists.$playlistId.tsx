@@ -10,6 +10,14 @@ import { Button } from "~/components/ui/button";
 import { playlistByIdQuery, playlistTracksInfiniteQuery } from "~/queries";
 
 export const Route = createFileRoute("/_protected/playlists/$playlistId")({
+	loader: ({ context, params }) =>
+		Promise.all([
+			context.queryClient.ensureQueryData(playlistByIdQuery(params.playlistId)),
+			context.queryClient.fetchInfiniteQuery({
+				...playlistTracksInfiniteQuery(params.playlistId),
+				pages: 1,
+			}),
+		]).catch(() => undefined),
 	component: RouteComponent,
 });
 

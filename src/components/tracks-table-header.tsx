@@ -1,4 +1,4 @@
-import { ClockIcon } from "@phosphor-icons/react";
+import { ClockIcon } from "@phosphor-icons/react/dist/ssr";
 import { cn } from "~/lib/utils";
 import { usePlaylistEditorStore } from "~/stores/playlist-editor-store";
 import type { Track } from "~/types";

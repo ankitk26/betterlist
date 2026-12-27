@@ -1,4 +1,4 @@
-import { SpinnerIcon, PlusIcon } from "@phosphor-icons/react";
+import { SpinnerIcon, PlusIcon } from "@phosphor-icons/react/dist/ssr";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type React from "react";
 import { useState } from "react";

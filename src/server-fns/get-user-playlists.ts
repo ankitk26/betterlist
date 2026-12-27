@@ -1,6 +1,5 @@
-import { betterFetch } from "@better-fetch/fetch";
 import { createServerFn } from "@tanstack/react-start";
-import { SPOTIFY_API_BASE_URL } from "~/static/constants";
+import { spotifyGetOr } from "~/lib/spotify.server";
 import type { Playlist } from "~/types";
 import { getSpotifyContext } from "./get-spotify-context.server";
 
@@ -11,22 +10,10 @@ export const getUserPlaylists = createServerFn({ method: "GET" }).handler(
 			throw new Error("Invalid request");
 		}
 
-		const endpoint = "/me/playlists";
-
-		const { data: responseData, error } = await betterFetch<{
+		const response = await spotifyGetOr<{
 			items: Playlist[];
-		}>(endpoint, {
-			baseURL: SPOTIFY_API_BASE_URL,
-			headers: {
-				Authorization: `Bearer ${spotify.token}`,
-			},
-		});
+		} | null>(spotify.token, "/me/playlists", null);
 
-		if (error) {
-			console.log(error);
-			return [];
-		}
-
-		return responseData.items;
+		return response?.items ?? [];
 	},
 );

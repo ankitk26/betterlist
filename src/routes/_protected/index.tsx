@@ -2,8 +2,19 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Suspense } from "react";
 import StatsWrapped from "~/components/stats-wrapped";
 import { Skeleton } from "~/components/ui/skeleton";
+import { userTopArtistsQuery, userTopTracksQuery } from "~/queries";
 
 export const Route = createFileRoute("/_protected/")({
+	loader: ({ context }) => {
+		const { queryClient } = context;
+		const ranges = ["short_term", "medium_term", "long_term"] as const;
+		return Promise.all(
+			ranges.flatMap((range) => [
+				queryClient.ensureQueryData(userTopTracksQuery({ limit: 5, range })),
+				queryClient.ensureQueryData(userTopArtistsQuery({ range })),
+			]),
+		).catch(() => undefined);
+	},
 	component: RouteComponent,
 });
 

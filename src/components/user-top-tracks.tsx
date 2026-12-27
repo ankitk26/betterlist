@@ -1,4 +1,4 @@
-import { VinylRecordIcon } from "@phosphor-icons/react";
+import { VinylRecordIcon } from "@phosphor-icons/react/dist/ssr";
 import { useQuery } from "@tanstack/react-query";
 import { Image } from "@unpic/react";
 import { userTopTracksQuery } from "~/queries";

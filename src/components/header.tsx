@@ -1,4 +1,4 @@
-import { CaretLeftIcon } from "@phosphor-icons/react";
+import { CaretLeftIcon } from "@phosphor-icons/react/dist/ssr";
 import { Link, useCanGoBack, useRouter } from "@tanstack/react-router";
 import HeaderAvatar from "./header-avatar";
 import SearchInput from "./search-input";

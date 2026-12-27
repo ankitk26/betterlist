@@ -1,7 +1,6 @@
-import { betterFetch } from "@better-fetch/fetch";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { SPOTIFY_API_BASE_URL } from "~/static/constants";
+import { spotifyRequestOr } from "~/lib/spotify.server";
 import type { Playlist } from "~/types";
 import { getSpotifyContext } from "./get-spotify-context.server";
 
@@ -13,26 +12,15 @@ export const createPlaylist = createServerFn({ method: "POST" })
 			throw new Error("Invalid request");
 		}
 
-		const endpoint = `/users/${spotify.accountId}/playlists`;
-
-		const { data: newPlaylist, error } = await betterFetch<Playlist>(endpoint, {
-			method: "POST",
-			baseURL: SPOTIFY_API_BASE_URL,
-			headers: {
-				Authorization: `Bearer ${spotify.token}`,
-			},
-			body: {
-				name: playlistName,
-			},
-		});
-
-		if (error) {
-			console.error(error);
-			throw new Error("Something went wrong");
-		}
+		const newPlaylist = await spotifyRequestOr<Playlist | null>(
+			spotify.token,
+			`/users/${spotify.accountId}/playlists`,
+			{ method: "POST", body: { name: playlistName } },
+			null,
+		);
 
 		if (!newPlaylist) {
-			return null;
+			throw new Error("Something went wrong");
 		}
 
 		const formattedPlaylist: Playlist = {

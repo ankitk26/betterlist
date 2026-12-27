@@ -1,4 +1,4 @@
-import { DotIcon } from "@phosphor-icons/react";
+import { DotIcon } from "@phosphor-icons/react/dist/ssr";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { createFileRoute, useRouteContext } from "@tanstack/react-router";
 import { Image } from "@unpic/react";
@@ -13,6 +13,10 @@ import { likedSongsInfiniteQuery } from "~/queries";
 import { LIKED_SONGS_PLAYLIST_ID } from "~/static/constants";
 
 export const Route = createFileRoute("/_protected/collection/tracks")({
+	loader: ({ context }) =>
+		context.queryClient
+			.fetchInfiniteQuery({ ...likedSongsInfiniteQuery, pages: 1 })
+			.catch(() => undefined),
 	component: RouteComponent,
 });
 
