@@ -2,6 +2,11 @@ name: Deploy to Cloudflare
 on:
   push:
     branches: [main]
+    # Pushes that only touch these files do not run checks or deploy.
+    paths-ignore:
+      - "**.md"
+      - ".gitignore"
+      - "LICENSE"
 
 concurrency:
   group: void-cloudflare-deploy-${{ github.repository }}-${{ github.ref }}

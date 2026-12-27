@@ -2,7 +2,7 @@
 
 A Spotify playlist manager — clean up playlists, explore your library, and see your listening stats.
 
-Live at **https://betterlist.ankitk26.workers.dev** (or your deployed workers.dev URL)
+Live at **https://betterlist.antr.workers.dev**
 
 ## Features
 
