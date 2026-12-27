@@ -21,7 +21,7 @@ export default function HeaderAvatar() {
 		<DropdownMenu>
 			<DropdownMenuTrigger
 				render={
-					<button className="flex cursor-pointer items-center gap-3 border border-border bg-card py-1 pr-3 pl-1 transition-colors hover:bg-accent">
+					<button className="flex cursor-pointer items-center gap-3 border border-border bg-card py-1 pr-3 pl-1 transition-colors hover:bg-accent max-md:px-1">
 						{session.user.image ? (
 							<Image
 								alt={session.user.name}
