@@ -1,3 +1,4 @@
+import { differs, oracleProperty, pass, violation } from "@tanstack/oracles";
 // This oracle owns `getMostFrequentGenre`'s promise for a list of genres: the
 // answer names the list's most frequent genre, checked on the string the call
 // returns. It owns `src/lib/get-most-frequent-genre.ts#getMostFrequentGenre`.
@@ -36,7 +37,6 @@
 // constructed histories carry the inherited names, the empty string, and
 // ties. Nothing here checks how the stats card renders the answer.
 import fc from "fast-check";
-import { differs, oracleProperty, pass, violation } from "@tanstack/oracles";
 import { getMostFrequentGenre } from "~/lib/get-most-frequent-genre";
 
 // --- the grammar -----------------------------------------------------------

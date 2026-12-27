@@ -12,17 +12,19 @@ import { getMostFrequentGenre } from "~/lib/get-most-frequent-genre";
 // Every inherited Object.prototype property name. A genre with one of these
 // names must still be counted like any other.
 const shadowingNames = [
-	...new Set([
-		...Object.getOwnPropertyNames(Object.prototype),
-		"__proto__",
-	]),
+	...new Set([...Object.getOwnPropertyNames(Object.prototype), "__proto__"]),
 ];
 
 describe("getMostFrequentGenre", () => {
 	it("counts a genre named like an inherited property like any other", () => {
 		// FAILS today: answers "rock" instead of "constructor".
 		expect(
-			getMostFrequentGenre(["constructor", "constructor", "constructor", "rock"]),
+			getMostFrequentGenre([
+				"constructor",
+				"constructor",
+				"constructor",
+				"rock",
+			]),
 		).toBe("constructor");
 	});
 
