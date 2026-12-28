@@ -2,12 +2,14 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { spotifyIdSchema } from "~/lib/spotify-id";
 import { spotifyGetOr, spotifySend } from "~/lib/spotify.server";
+import type { PaginatedItems, Track } from "~/types";
 import { getSpotifyContext } from "./get-spotify-context.server";
 
-type PlaylistItemsPage = {
-	items: { track: { uri: string; name: string } | null }[];
-	total: number;
-};
+/** Page narrowed via `fields=total,items(track(uri,name))`. */
+type PlaylistItemsPage = Pick<
+	PaginatedItems<{ track: Pick<Track, "name" | "uri"> | null }>,
+	"items" | "total"
+>;
 
 const PAGE_SIZE = 100;
 

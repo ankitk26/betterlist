@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { spotifyIdSchema } from "~/lib/spotify-id";
 import { spotifyGetOr } from "~/lib/spotify.server";
-import type { Album } from "~/types";
+import type { Album, PaginatedItems } from "~/types";
 import { getSpotifyContext } from "./get-spotify-context.server";
 
 /** Merged albums + singles, sorted by release date (most recent first). */
@@ -14,12 +14,12 @@ export const getArtistDiscography = createServerFn({ method: "GET" })
 		}
 
 		const [albums, singles] = await Promise.all([
-			spotifyGetOr<{ items: Album[] } | null>(
+			spotifyGetOr<PaginatedItems<Album> | null>(
 				spotify.token,
 				`/artists/${artistId}/albums?include_groups=album`,
 				null,
 			),
-			spotifyGetOr<{ items: Album[] } | null>(
+			spotifyGetOr<PaginatedItems<Album> | null>(
 				spotify.token,
 				`/artists/${artistId}/albums?include_groups=single`,
 				null,

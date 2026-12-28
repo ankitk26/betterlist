@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { spotifyIdSchema } from "~/lib/spotify-id";
 import { spotifyGetOr } from "~/lib/spotify.server";
-import type { Album } from "~/types";
+import type { Album, PaginatedItems } from "~/types";
 import { getSpotifyContext } from "./get-spotify-context.server";
 
 const paramSchema = z.object({
@@ -24,7 +24,7 @@ export const getArtistAlbumGroup = createServerFn({ method: "GET" })
 			throw new Error("Invalid request");
 		}
 
-		const response = await spotifyGetOr<{ items: Album[] } | null>(
+		const response = await spotifyGetOr<PaginatedItems<Album> | null>(
 			spotify.token,
 			`/artists/${artistId}/albums?include_groups=${group}`,
 			null,

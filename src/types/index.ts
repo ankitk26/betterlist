@@ -4,10 +4,23 @@ interface Image {
 	width: number | null;
 }
 
-export interface Category {
-	id: string;
-	name: string;
-	icons: Image[];
+/**
+ * One page of items from a Spotify list endpoint (`/me/tracks`,
+ * `/me/playlists`, `/search`, ...): `items` are this page's entries,
+ * `total` is the count across all pages, and `next` is the URL of the
+ * next page (null on the last one). Narrow with `Pick` when a caller
+ * only needs part of it.
+ */
+export interface PaginatedItems<T> {
+	items: T[];
+	total: number;
+	next: string | null;
+}
+
+/** An entry in a playlist's track list (`/playlists/{id}/items`). */
+export interface PlaylistItem {
+	added_at: string;
+	track: Track;
 }
 
 export interface Album {
@@ -17,10 +30,7 @@ export interface Album {
 	images: Image[];
 	album_type?: string;
 	release_date: string;
-	tracks: {
-		total: number;
-		items: Track[];
-	};
+	tracks: Pick<PaginatedItems<Track>, "items" | "total">;
 }
 
 export interface Artist {
@@ -40,6 +50,8 @@ export interface Track {
 	artists: Artist[];
 	duration_ms: number;
 	preview_url: string;
+	/** Spotify URI, e.g. `spotify:track:4uLU6hMCjMI75M1A2tKUQB`. */
+	uri: string;
 }
 
 export interface Playlist {
@@ -51,41 +63,8 @@ export interface Playlist {
 		id: string;
 		display_name?: string;
 	};
-	items?: [{ added_at: string; track: Track }];
-	tracks: {
-		items: [{ added_at: string; track: Track }];
-		total: number;
-		next?: string;
-	};
+	items?: PlaylistItem[];
+	tracks: PaginatedItems<PlaylistItem>;
 	type: string;
 	total?: number;
-}
-
-export interface SearchResults {
-	albums?: {
-		items: Album[];
-	};
-	artists?: {
-		items: Artist[];
-	};
-	playlists?: {
-		items: Playlist[];
-	};
-	tracks?: {
-		items: Track[];
-	};
-}
-
-export interface TrackAnalysis {
-	acousticness: number;
-	danceability: number;
-	energy: number;
-	instrumentalness: number;
-	key: number;
-	liveness: number;
-	loudness: number;
-	mode: 1 | 0;
-	speechiness: number;
-	tempo: number;
-	valence: number;
 }

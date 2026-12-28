@@ -4,22 +4,13 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import CardGrid from "~/components/card-grid";
 import CardItem from "~/components/card-item";
-import SearchFilters from "~/components/search-filters";
+import SearchFilters, { searchFilterTags } from "~/components/search-filters";
+import type { SearchType } from "~/components/search-filters";
 import TracksTable from "~/components/tracks-table";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Skeleton } from "~/components/ui/skeleton";
 import { searchItemsQuery } from "~/queries";
-
-const searchFilterTags = [
-	{ label: "All", type: "all" },
-	{ label: "Songs", type: "tracks" },
-	{ label: "Albums", type: "albums" },
-	{ label: "Artists", type: "artists" },
-	{ label: "Playlists", type: "playlists" },
-] as const;
-
-type SearchType = (typeof searchFilterTags)[number]["type"];
 
 type SearchSearch = {
 	q?: string;

@@ -1,7 +1,7 @@
 import { cn } from "cn";
 import { Badge } from "./ui/badge";
 
-const searchFilterTags = [
+export const searchFilterTags = [
 	{ label: "All", type: "all" },
 	{ label: "Songs", type: "tracks" },
 	{ label: "Albums", type: "albums" },

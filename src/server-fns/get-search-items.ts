@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { spotifyGetOr } from "~/lib/spotify.server";
-import type { Album, Artist, Playlist, Track } from "~/types";
+import type { Album, Artist, PaginatedItems, Playlist, Track } from "~/types";
 import { getSpotifyContext } from "./get-spotify-context.server";
 
 const paramSchema = z.object({
@@ -13,18 +13,10 @@ const paramSchema = z.object({
 export type SearchItemsParams = z.input<typeof paramSchema>;
 
 type SearchResults = {
-	tracks: {
-		items: Track[];
-	};
-	artists: {
-		items: Artist[];
-	};
-	albums: {
-		items: Album[];
-	};
-	playlists: {
-		items: Playlist[] | null[];
-	};
+	tracks?: PaginatedItems<Track>;
+	artists?: PaginatedItems<Artist>;
+	albums?: PaginatedItems<Album>;
+	playlists?: PaginatedItems<Playlist | null>;
 };
 
 const EMPTY_RESULTS = {

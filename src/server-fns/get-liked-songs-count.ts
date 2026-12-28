@@ -1,10 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { spotifyGetOr } from "~/lib/spotify.server";
+import type { PaginatedItems } from "~/types";
 import { getSpotifyContext } from "./get-spotify-context.server";
 
-type LikedSongsPage = {
-	total: number;
-};
+/** Only the count is needed, so the page type is narrowed to `total`. */
+type LikedSongsPage = Pick<PaginatedItems<unknown>, "total">;
 
 export const getLikedSongsCount = createServerFn({ method: "GET" }).handler(
 	async () => {

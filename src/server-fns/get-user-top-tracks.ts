@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { spotifyGetOr } from "~/lib/spotify.server";
-import type { Track } from "~/types";
+import type { PaginatedItems, Track } from "~/types";
 import { getSpotifyContext } from "./get-spotify-context.server";
 
 const paramSchema = z.object({
@@ -21,7 +21,7 @@ export const getUserTopTracks = createServerFn({ method: "GET" })
 			throw new Error("Invalid request");
 		}
 
-		const response = await spotifyGetOr<{ items: Track[] } | null>(
+		const response = await spotifyGetOr<PaginatedItems<Track> | null>(
 			spotify.token,
 			`/me/top/tracks?time_range=${data.range}&limit=${data.limit}`,
 			null,

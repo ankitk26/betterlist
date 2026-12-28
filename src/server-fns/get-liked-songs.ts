@@ -1,16 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { spotifyGetOr } from "~/lib/spotify.server";
-import type { Track } from "~/types";
+import type { PaginatedItems, Track } from "~/types";
 import { getSpotifyContext } from "./get-spotify-context.server";
-
-export type LikedSongs = {
-	total: number;
-	items: {
-		track: Track;
-	}[];
-	next: string | null;
-};
 
 const PAGE_SIZE = 50;
 
@@ -26,7 +18,9 @@ export const getLikedSongs = createServerFn({ method: "GET" })
 			throw new Error("Invalid request");
 		}
 
-		const response = await spotifyGetOr<LikedSongs | null>(
+		const response = await spotifyGetOr<PaginatedItems<{
+			track: Track;
+		}> | null>(
 			spotify.token,
 			`/me/tracks?offset=${offset}&limit=${PAGE_SIZE}`,
 			null,
